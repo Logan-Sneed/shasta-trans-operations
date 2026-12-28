@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#212121" role="img" aria-label="Two portals on one loopback server">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8793a1"/></marker></defs>
+<rect width="1120" height="560" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="600" text-anchor="start" fill="#212121">Two portals on one loopback server</text>
+<text x="22" y="56" font-size="13" font-weight="400" text-anchor="start" fill="#8793a1">The browser chooses an entry point. The server determines the role and owner from the signed-in account.</text>
+<rect x="25" y="90" width="216" height="82" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
+<text x="133.0" y="119.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Website</text>
+<text x="133.0" y="135.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Local quote review</text>
+<text x="133.0" y="151.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Login menu</text>
+<rect x="309" y="90" width="215" height="82" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
+<text x="416.5" y="119.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">POST /api/login</text>
+<text x="416.5" y="135.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Salted scrypt digest</text>
+<text x="416.5" y="151.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Portal check + throttling</text>
+<path d="M246 131 L306 131" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="589" y="90" width="215" height="82" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
+<text x="696.5" y="119.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Access guard</text>
+<text x="696.5" y="135.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Session cookie + CSRF</text>
+<text x="696.5" y="151.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Role or customer ID</text>
+<path d="M526 131 L586 131" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="869" y="90" width="222" height="82" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
+<text x="980.0" y="119.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Process memory</text>
+<text x="980.0" y="135.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Short-lived sessions</text>
+<text x="980.0" y="151.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Idle and absolute expiry</text>
+<path d="M806 131 L866 131" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="44" y="246" width="265" height="100" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
+<text x="176.5" y="276.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Employee Portal</text>
+<text x="176.5" y="292.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Role checks on mutations</text>
+<text x="176.5" y="308.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Renewals, assignment, delivery</text>
+<text x="176.5" y="324.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">and billing</text>
+<rect x="440" y="246" width="257" height="100" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
+<text x="568.5" y="276.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Customer Portal</text>
+<text x="568.5" y="292.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Read-only shipment API</text>
+<text x="568.5" y="308.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Check owner and load reference</text>
+<text x="568.5" y="324.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Return only customer fields</text>
+<rect x="828" y="246" width="255" height="100" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
+<text x="955.5" y="284.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Local receiver</text>
+<text x="955.5" y="300.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">HMAC-SHA256 verification</text>
+<text x="955.5" y="316.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Signed messages stay on host</text>
+<path d="M669 174 L669 205 L175 205 L175 244" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M617 205 L617 244" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="44" y="422" width="255" height="83" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
+<text x="171.5" y="451.5" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Workflow service</text>
+<text x="171.5" y="467.5" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Document and schedule rules</text>
+<text x="171.5" y="483.5" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Authorized state changes</text>
+<rect x="440" y="422" width="257" height="83" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
+<text x="568.5" y="451.5" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">SQLite · 12 tables</text>
+<text x="568.5" y="467.5" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Loads, audit events, invoices</text>
+<text x="568.5" y="483.5" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">and event outbox</text>
+<rect x="828" y="422" width="255" height="83" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
+<text x="955.5" y="451.5" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Webhook sender</text>
+<text x="955.5" y="467.5" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Loopback POST</text>
+<text x="955.5" y="483.5" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Records delivery attempts</text>
+<path d="M175 348 L175 420" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M301 463 L438 463" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M568 348 L568 420" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M699 463 L826 463" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M952 420 L952 348" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="370" y="453" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">transaction</text>
+<text x="761" y="453" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">outbox</text>
+<text x="580" y="386" font-size="13" font-weight="400" text-anchor="start" fill="#212121">scoped query</text>
+<text x="25" y="536" font-size="13" font-weight="400" text-anchor="start" fill="#8793a1">One database. Two views of the same shipment. No external service is required.</text>
+</svg>

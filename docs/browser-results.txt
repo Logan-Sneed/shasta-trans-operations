@@ -1,0 +1,22 @@
+Browser acceptance | loopback accounts and local website
+
+Blocked pair > renew both > assign > dispatch > deliver > invoice: ok
+UI dispatch > deliver > invoice: ok
+horizontal overflow: none
+page errors: none
+Browser: independent accounts, role session, live proof and invoice, logout, foreign reference refused. Harbor shipments: 4
+PASS: employee portal at 7 widths, mobile login route and tabs
+PASS: 9 pages × 7 widths, both menus, 137 targets and fragments, 7 tracking widths
+website problems: none
+19 checkpoints preserved from the audited employee recording
+7 checkpoints recorded with no errors
+
+Playback verification
+V01 | 19 checkpoints | full playback to 67.97 seconds | 1360 x 880
+V02 | 7 checkpoints | full playback to 25.15 seconds | 1360 x 880
+
+Presentation review
+Desktop and phone captures cover Home, Services, About and quote review.
+Both sign-in pages include the common footer on desktop and phone.
+The private and runnable README include linked previews of both recordings.
+Chrome played both local recordings to completion. The linked exhibits opened at desktop and phone sizes.

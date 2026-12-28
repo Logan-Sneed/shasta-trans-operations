@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Portal | Shipment tracking</title>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/tracking.css">
+<script defer src="/session.js"></script>
+<script defer src="/tracking.js"></script>
+</head>
+<body>
+<header><a href="/"><img src="/logo" width="80" height="80" alt="Shasta Trans"></a>
+<span>Customer Portal</span><button id="logout">Sign out</button></header>
+<main>
+<div id="heading"><div><p class="caption" id="account"></p><h1>My shipments</h1></div><button id="refresh">Refresh status ↻</button></div>
+<p id="notice" role="status"></p>
+<div class="panels">
+<section><h2>Shipment register</h2><div id="loads"></div></section>
+<section id="details" aria-live="polite"><h2>Shipment details</h2></section>
+</div>
+</main>
+<footer>Local demonstration · Fictional freight records</footer>
+</body></html>
