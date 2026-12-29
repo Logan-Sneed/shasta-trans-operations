@@ -4,6 +4,7 @@
 
 | Skill | Decision or check | Evidence |
 |---|---|---|
+| Operations technology implementation | Define the release decision and its owners, then follow one shipment through Dispatch, Billing and customer review. | [Dispatch Dashboard](../gallery/S01-dashboard.png) · [Invoice Management](../gallery/P08-billing-queue.png) · [Shipment Tracking](../gallery/P04-proof-and-invoice.png) |
 | Business analysis | Separate a commercial booking from the decision to release equipment. | [Operating decision](case-study.md#the-operating-decision) · [Dispatch queue](../gallery/S03-dispatch.png) |
 | Regulatory requirements analysis | Translate document coverage into explicit rules with a test and known simplifications. | [R03 and R07](control-matrix.md) · [Refusal](../gallery/S04-blocked-assignment.png) |
 | Risk identification and mitigation | Identify inspection lapses, double bookings and thin rates. Give each risk an owner and a response. | [Risk register](risk-register.md) · [Corrective actions](../gallery/S05-exceptions.png) |

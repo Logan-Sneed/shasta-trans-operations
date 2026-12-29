@@ -36,7 +36,7 @@ function icon(name) {
 }
 
 const PAGES = [
-  ["dashboard", "Dashboard", "Freight Operations"],
+  ["dashboard", "Dashboard", "Dispatch Dashboard"],
   ["intake", "Quote intake", "Quote Intake"],
   ["loads", "Dispatch", "Dispatch Management"],
   ["compliance", "Compliance", "Compliance Controls"],
@@ -374,11 +374,11 @@ const views = {
     const state = { DELIVERED: "good", PENDING: "warn", FAILED: "bad" };
     return [
       h("div", { class: "kpis" },
-        kpi("check", "Delivered", hooks.totals.DELIVERED || 0, "To the local receiver"),
+        kpi("check", "Delivered", hooks.totals.DELIVERED || 0, "Receiver confirmed"),
         kpi("clock", "Pending", hooks.totals.PENDING || 0, "Up to 3 attempts"),
         kpi("exceptions", "Failed", hooks.totals.FAILED || 0, "Attempts used up", Boolean(hooks.totals.FAILED)),
         kpi("compliance", "Signatures verified", hooks.received.filter((r) => r.signature_verified).length, "HMAC-SHA256, this session")),
-      card("Webhook deliveries to the local test receiver", table(["#", "Event", "Detail", "Status", "Attempts", "Signature"],
+      card("Webhook deliveries", table(["#", "Event", "Detail", "Status", "Attempts", "Signature"],
         hooks.outbox.map((w) => [w.id, h("code", {}, w.event), summary(w.payload), badge(words(w.status), state[w.status]), w.attempts,
           received.has(String(w.id)) ? badge("Verified", "good") : h("span", { class: "muted" }, "Not in this session")]), [0, 4])),
       card("Team notifications", table(["Time", "For", "Message"], notes.map((n) => [h("span", { class: "nowrap" }, day(n.at.slice(0, 10))), n.role, brief(n.message)]))),
@@ -393,7 +393,10 @@ async function render() {
   $("#actions").replaceWith(actions);
   const content = await views[tab]();
   if (tab !== current) return;
-  $("#title").textContent = PAGES.find((p) => p[0] === tab)[2];
+  const billing = tab === "loads" && identity.role === "Billing";
+  const heading = billing ? "Invoice Management" : PAGES.find((p) => p[0] === tab)[2];
+  $("#title").textContent = heading;
+  document.title = heading + " | Shasta Trans Operations Portal";
   $("#view").replaceChildren(...content);
   document.querySelectorAll(".bar").forEach((bar) => { bar.style.width = `${bar.dataset.w}%`; });
   document.querySelectorAll("[data-single]").forEach((g) => { g.style.gridTemplateColumns = "minmax(0,1fr)"; });
@@ -411,6 +414,10 @@ async function render() {
   identity = await activeSession("employee");
   resources = await api("/api/resources");
   $("#identity").textContent = identity.role;
+  if (identity.role === "Billing") {
+    const board = document.querySelector('[data-tab="loads"]');
+    board.lastChild.textContent = "Invoices";
+  }
   if (identity.role !== "Operations Manager") {
     for (const id of ["audit","integrations"]) document.querySelector('[data-tab="'+id+'"]').remove();
   }

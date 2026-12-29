@@ -17,7 +17,7 @@ The following 23 requirements map to 55 passing checks. W identifies workflow te
 | REQ-11 | Notifications and signed webhooks, local only | webhooks | A test_webhooks_reach_the_mock_receiver_signed; test_receiver_rejects_a_bad_signature; test_failed_delivery_is_retried_then_marked_failed; test_live_targets_are_refused |
 | REQ-12 | Reports agree with the data | sql/reports.sql | W test_reports_agree_with_the_tables |
 | REQ-13 | Intake to reporting through the API | api | A test_intake_to_report_over_http; test_blocked_assignment_returns_findings |
-| REQ-14 | Safe to run locally and labelled as a demonstration | api, web | A test_request_guards; test_pages_are_labelled_as_a_demonstration |
+| REQ-14 | Loopback-only service, role-specific portal titles and a privacy note in the methodology | api, web | A test_request_guards; test_portal_headings_and_record_privacy |
 | REQ-15 | Operations screens show data that matches the tables | api, web | A test_compliance_register_matches_the_tables; test_exceptions_carry_the_control_and_corrective_action; test_seeded_events_are_delivered_and_signature_checked; test_dashboard_revenue_and_miles_reconcile; test_logo_route_serves_only_the_brand_folder |
 | REQ-16 | The website copy is static, local and holds only reserved contact details | website | S test_only_static_file_types; test_every_page_blocks_connections_and_search_indexing; test_links_stay_inside_the_site; test_no_inline_script_handlers; test_only_reserved_sample_contact_details |
 | REQ-17 | Only Compliance and Fleet renew their own dated records. Both stops must clear before assignment. | Service.renew, api | A test_renewals_require_both_owners_and_recheck |

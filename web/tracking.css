@@ -25,5 +25,4 @@ small,.pair span{font-size:.835rem;color:#526b81;font-weight:500}
 .timeline small{margin-left:auto}.timeline .pending{color:#51647a;font-weight:500}
 .timeline .pending:before{content:'';background:#fff;border:2px solid #becbd7;box-sizing:border-box}
 .proof{background:#edf7f2;margin-bottom:10px}.bill{margin-bottom:0;border-left:4px solid #f9a634}
-footer{padding:14px;text-align:center;font-size:.8rem}
 @media(max-width:760px){.panels{grid-template-columns:1fr}main{padding:23px 4vw}header{padding:0 4vw;gap:10px;height:72px}header img{width:55px;height:55px}header span{font-size:.91rem}header button{font-size:.79rem;padding:7px}section{padding:15px}.shipment{font-size:.9rem;padding:12px}.lane{font-size:1.22rem}.timeline li{font-size:.92rem}#loads{max-height:320px;overflow:auto}.schedule{padding:12px;gap:16px}h1{font-size:1.8rem}}

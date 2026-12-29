@@ -2,6 +2,10 @@
 
 [Decision exercise](case-study.md#repeat-the-check) · [Requirements](traceability.md) · [Full suite](test-results.txt)
 
+## Presentation and privacy
+
+The customer and employee headings identify the task and portal. The README [methodology](../README.md#methodology) explains how the freight records protect privacy. The test suite verifies the approved wording alongside the loopback and session controls. Recordings use reserved contacts, temporary sign-ins and a fixed planning date so reviewers can repeat the expiry checks.
+
 ## Acceptance evidence
 
 | Check | Input | Expected and observed |

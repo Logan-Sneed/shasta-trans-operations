@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#212121" role="img" aria-label="Two portals on one loopback server">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#212121" role="img" aria-label="Portal access and event delivery">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8793a1"/></marker></defs>
 <rect width="1120" height="560" fill="#fff"/>
-<text x="20" y="30" font-size="18" font-weight="600" text-anchor="start" fill="#212121">Two portals on one loopback server</text>
+<text x="20" y="30" font-size="18" font-weight="600" text-anchor="start" fill="#212121">Portal access and event delivery</text>
 <text x="22" y="56" font-size="13" font-weight="400" text-anchor="start" fill="#8793a1">The browser chooses an entry point. The server determines the role and owner from the signed-in account.</text>
 <rect x="25" y="90" width="216" height="82" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
 <text x="133.0" y="119.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Website</text>
-<text x="133.0" y="135.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Local quote review</text>
+<text x="133.0" y="135.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Quote review</text>
 <text x="133.0" y="151.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Login menu</text>
 <rect x="309" y="90" width="215" height="82" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
 <text x="416.5" y="119.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">POST /api/login</text>
@@ -33,7 +33,7 @@
 <text x="568.5" y="308.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Check owner and load reference</text>
 <text x="568.5" y="324.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Return only customer fields</text>
 <rect x="828" y="246" width="255" height="100" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="955.5" y="284.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Local receiver</text>
+<text x="955.5" y="284.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Signature verification</text>
 <text x="955.5" y="300.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">HMAC-SHA256 verification</text>
 <text x="955.5" y="316.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Signed messages stay on host</text>
 <path d="M669 174 L669 205 L175 205 L175 244" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>

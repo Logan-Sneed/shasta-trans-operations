@@ -11,7 +11,7 @@ test_intake_to_report_over_http (tests.test_api.ApiTest.test_intake_to_report_ov
 test_live_targets_are_refused (tests.test_api.ApiTest.test_live_targets_are_refused) ... ok
 test_login_separation_rate_limit_and_password_storage (tests.test_api.ApiTest.test_login_separation_rate_limit_and_password_storage) ... ok
 test_logo_route_serves_only_the_brand_folder (tests.test_api.ApiTest.test_logo_route_serves_only_the_brand_folder) ... ok
-test_pages_are_labelled_as_a_demonstration (tests.test_api.ApiTest.test_pages_are_labelled_as_a_demonstration) ... ok
+test_portal_headings_and_record_privacy (tests.test_api.ApiTest.test_portal_headings_and_record_privacy) ... ok
 test_receiver_rejects_a_bad_signature (tests.test_api.ApiTest.test_receiver_rejects_a_bad_signature) ... ok
 test_renewals_require_both_owners_and_recheck (tests.test_api.ApiTest.test_renewals_require_both_owners_and_recheck) ... ok
 test_request_guards (tests.test_api.ApiTest.test_request_guards) ... ok
@@ -55,6 +55,6 @@ test_tampering_breaks_the_hash_chain (tests.test_workflow.WorkflowTest.test_tamp
 test_warnings_are_recorded_without_blocking_and_can_be_accepted (tests.test_workflow.WorkflowTest.test_warnings_are_recorded_without_blocking_and_can_be_accepted) ... ok
 
 ----------------------------------------------------------------------
-Ran 55 tests in 94.461s
+Ran 55 tests in 94.884s
 
 OK

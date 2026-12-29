@@ -70,7 +70,7 @@ function details(x){
       }
       select(rows.find(x=>x.ref===selected)||rows[0]);
     } catch {
-      el("notice").textContent="Status unavailable. Check the local server and refresh.";
+      el("notice").textContent="Shipment status is unavailable. Refresh to try again.";
     }
   }
   el("refresh").onclick=refresh;

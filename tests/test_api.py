@@ -1,3 +1,4 @@
+from pathlib import Path
 import http.client
 import json
 import threading
@@ -139,13 +140,20 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(self.call("GET", "/../run.py")[0], 404)
         self.assertEqual(self.app.server_address[0], "127.0.0.1")
 
-    def test_pages_are_labelled_as_a_demonstration(self):
-        status, page = self.call("GET", "/operations")
-        self.assertEqual(status, 200)
-        self.assertIn('<footer class="provenance">Local demonstration · Fictional freight records</footer>'.encode('utf-8'), page)
-        self.assertEqual(page.count(b"Fictional freight records"), 1)
-        self.assertNotIn(b"Sample data", page)
-        self.assertNotIn(b"Demo date", page)
+    def test_portal_headings_and_record_privacy(self):
+        for user, path, title in (("manager", "/operations", "Shasta Trans Operations Portal"),
+                                  ("harbor", "/customer", "Customer Portal | Shipment Tracking")):
+            with self.subTest(path=path):
+                self.identity = user
+                status, page = self.call("GET", path)
+                self.assertEqual(status, 200)
+                self.assertIn(f"<title>{title}</title>".encode(), page)
+                for label in (b"Local demonstration", b"Fictional freight records", b"Sample data", b"Demo date"):
+                    self.assertNotIn(label.lower(), page.lower())
+        overview = Path(__file__).resolve().parents[1] / "README.md"
+        self.assertEqual(overview.read_text(encoding="utf8").count(
+            "To protect client privacy, the portfolio uses test freight records rather than actual customer information."
+        ), 1)
 
     # REQ-15: views added for the operations screens
     def test_compliance_register_matches_the_tables(self):

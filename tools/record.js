@@ -22,6 +22,11 @@ async function record() {
     async function capture(label) {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(350);
+      const text = await page.locator('body').innerText();
+      if (/local demonstration|fictional freight records|sample data|demo date|printed at startup/i.test(text))
+        throw Error("Unexpected environment label in recording");
+      if (await page.locator('input[type=password]').count() && await page.inputValue('input[type=password]'))
+        throw Error("Sign-in fields must be empty when recording");
       frames.push({label, image:(await page.screenshot()).toString('base64')});
     }
     const tab = async name => {
@@ -39,23 +44,23 @@ async function record() {
       
       await capture("A shipper chooses a freight service and opens a quote request.");
       await page.click(".hero a[href='quote.html']");
-      await capture("Review the route and contact details.");
+      await capture("Check the pickup and delivery locations and the shipper’s contact details.");
       await page.locator("#send").scrollIntoViewIfNeeded();
       await capture("Check the weight and pallet count before continuing.");
       await page.click("#send");
       await page.waitForSelector("#result:has-text('ready for review')");
-      await capture("Review stays here. Dispatch receives no quote.");
+      await capture("Review the shipping details. The form does not send a booking.");
       await page.goto(url+"/customer-login.html");
-      await capture("The Customer Portal requires its own account.");
+      await capture("Sign in to the Customer Portal to review booked shipments.");
       await login(page,'harbor','customer');
-      await capture("The customer sees confirmed freight from its account.");
+      await capture("Select a shipment to check pickup, delivery and billing milestones.");
       await page.click(".shipment:has(.INVOICED)");
-      await capture("Delivery proof and the invoice come from the same shipment.");
+      await capture("Open an invoiced shipment to compare delivery proof with the invoice.");
     } else {
       await page.goto(url+'/employee-login.html');
-      await capture('Employee Portal connects an authenticated dispatcher to the load board.');
+      await capture('Dispatch signs in to review the load queue.');
       await login(page,'dispatch');
-      await capture('Dispatch checks the queue before taking a new request.');
+      await capture('The Dispatch Dashboard flags blocked loads, renewals and unpaid invoices.');
       await tab('intake');
       await page.fill('[name=pickup_on]', '2030-06-08');
       await page.fill('[name=due_on]', '2030-06-10');
@@ -115,7 +120,7 @@ async function record() {
       await capture('Delivery is confirmed on June 9, the second driving day. Proof is on file.');
       await switchRole(page,'Billing','LD-0016');
       await step('invoice');
-      await capture('Billing issues the invoice for the quoted amount.');
+      await capture('Billing issues the invoice against the agreed rate and proof of delivery.');
       await login(page,'manager');
       await tab('audit');
       await page.waitForSelector('.integrity');
@@ -123,7 +128,7 @@ async function record() {
       await login(page,'cedar','customer');
       await page.click(".shipment[data-ref='LD-0016']");
       await page.waitForSelector("#details .bill");
-      await capture("The shipper now sees delivery proof and the invoice for the same load.");
+      await capture("The customer opens LD-0016 to confirm delivery proof and the invoice.");
     }
     if (errors.length) throw Error(errors.join(', '));
     const recorder = await browser.newPage();

@@ -6,29 +6,29 @@ Select an exhibit for the source file. Mobile layouts use emulated viewports. Th
 
 ## Operations and the shipper
 
-### 01 · Employee operations dashboard (S01)
+### 01 · Dispatch Dashboard (S01)
 
-The manager can review revenue, on-time delivery, aging, the assignment queue and upcoming document renewals.
+Review loads awaiting assignment, documents nearing expiry and invoices past due. The dashboard links each count to the team’s queue.
 
-[![Employee operations dashboard](S01-dashboard.png)](S01-dashboard.png)
+[![Dispatch Dashboard](S01-dashboard.png)](S01-dashboard.png)
 
-### 02 · Two checks before dispatch (V01)
+### 02 · Dispatch to invoice (V01)
 
-Follow LD-0016 through pricing, two refusals, separate renewals, dispatch, proof and billing. The customer opens the same reference after invoice.
+Follow LD-0016 from pricing to invoicing. Dispatch retries the same assignment after two teams renew separate documents. The customer can then verify the delivery and invoice.
 
 [Open the recording](V01-walkthrough.mp4)
 
-### 03 · Customer shipment register (P03)
+### 03 · Shipment Tracking (P03)
 
-Harbor’s register shows four confirmed loads. LD-0008 is in transit. The pickup and delivery dates come from the dispatch schedule.
+Harbor’s four shipments share a register. Select LD-0008 to check its route, scheduled dates and progress through dispatch.
 
-[![Customer shipment register](P03-shipment-register.png)](P03-shipment-register.png)
+[![Shipment Tracking](P03-shipment-register.png)](P03-shipment-register.png)
 
-### 04 · Delivery proof and invoice (P04)
+### 04 · Proof of delivery and invoice (P04)
 
-Select LD-0005 to inspect a delivered shipment. Proof comes from the load and the invoice is joined by load ID.
+The customer opens LD-0005 to match its delivery reference to the invoice, amount and due date.
 
-[![Delivery proof and invoice](P04-proof-and-invoice.png)](P04-proof-and-invoice.png)
+[![Proof of delivery and invoice](P04-proof-and-invoice.png)](P04-proof-and-invoice.png)
 
 ### 05 · Quote intake (S02)
 
@@ -84,11 +84,11 @@ Dispatch enters proof and confirms delivery on June 15, four planning days from 
 
 [![Proof of delivery](S12-delivered.png)](S12-delivered.png)
 
-### 14 · Billing queue (P08)
+### 14 · Invoice Management (P08)
 
-The Delivered filter isolates a shipment awaiting its invoice. Billing issues the invoice after delivery proof is recorded.
+Billing filters for delivered shipments. The invoice action becomes available once Dispatch records proof of delivery.
 
-[![Billing queue](P08-billing-queue.png)](P08-billing-queue.png)
+[![Invoice Management](P08-billing-queue.png)](P08-billing-queue.png)
 
 ### 15 · Invoice issued (S10)
 
@@ -102,11 +102,11 @@ Read upward from the refusal. The audit trail shows both renewals, dispatch on J
 
 [![Audit trail](S07-audit-trail.png)](S07-audit-trail.png)
 
-### 17 · Integration events (S08)
+### 17 · Webhook deliveries and signature checks (S08)
 
-The outbox records delivery attempts. A local receiver verifies signatures before acknowledging events.
+Compare the event, delivery attempts and signature result. The loopback receiver verifies HMAC-SHA256 before it acknowledges a delivery.
 
-[![Integration events](S08-integration-events.png)](S08-integration-events.png)
+[![Webhook deliveries and signature checks](S08-integration-events.png)](S08-integration-events.png)
 
 ## Design and controls
 
@@ -136,11 +136,11 @@ A missed deadline triggers escalation on the next sweep. A note alone cannot mak
 
 ## Operations on a phone
 
-### 22 · Mobile dashboard (M01)
+### 22 · Dispatch Dashboard on a phone (M01)
 
-Three loads await assignment after invoicing. Tap Loads to assign in the running application to open those three bookings.
+Three booked loads need a driver and truck. Select Loads to assign to open the filtered queue.
 
-<a href="M01-dashboard.png"><img src="M01-dashboard.png" width="338" alt="Mobile dashboard"></a>
+<a href="M01-dashboard.png"><img src="M01-dashboard.png" width="338" alt="Dispatch Dashboard on a phone"></a>
 
 ### 23 · Mobile dispatch (M02)
 
@@ -154,17 +154,17 @@ Each card lists the owner, deadline and corrective action. A resolution note alo
 
 <a href="M03-exception.png"><img src="M03-exception.png" width="338" alt="Mobile exceptions"></a>
 
-### 25 · Phone shipment timeline (P06)
+### 25 · Shipment Tracking on a phone (P06)
 
-Refresh the status and select a booked shipment. Completed steps stay distinct from pending steps.
+Select a load to move from the shipment list to its timeline. The customer can refresh the status without signing in again.
 
-<a href="P06-phone-tracking.png"><img src="P06-phone-tracking.png" width="338" alt="Phone shipment timeline"></a>
+<a href="P06-phone-tracking.png"><img src="P06-phone-tracking.png" width="338" alt="Shipment Tracking on a phone"></a>
 
-## Rebuilt website and local sign-in
+## Freight services and portal access
 
 ### 26 · Homepage and freight lanes (W01)
 
-The retained mountain hero leads to freight services, a local quote review and separate customer and employee entry points.
+Choose a freight service, review a quote or open the customer and employee sign-in menu from the homepage.
 
 [![Homepage and freight lanes](W01-home.png)](W01-home.png)
 
@@ -192,21 +192,21 @@ The expanded Login menu separates customer tracking from employee work.
 
 <a href="W09-login-menu.png"><img src="W09-login-menu.png" width="338" alt="Login on a phone"></a>
 
-### 31 · Customer sign-in (P01)
+### 31 · Customer Portal sign-in (P01)
 
-A customer signs in with a shipper account. The server checks both the credential and the selected portal.
+The shipper signs in to track shipments for one company. The server checks account ownership on each request.
 
-[![Customer sign-in](P01-customer-login.png)](P01-customer-login.png)
+[![Customer Portal sign-in](P01-customer-login.png)](P01-customer-login.png)
 
-### 32 · Employee sign-in (P02)
+### 32 · Employee Portal sign-in (P02)
 
-The operations account determines the available tools. Employees cannot select their own roles.
+The server uses the employee’s account to check permissions for each dispatch, renewal and billing action.
 
-[![Employee sign-in](P02-employee-login.png)](P02-employee-login.png)
+[![Employee Portal sign-in](P02-employee-login.png)](P02-employee-login.png)
 
-### 33 · Quote review and customer login (V02)
+### 33 · Freight quote and customer tracking (V02)
 
-A shipper reviews a request locally. A separate account session opens the shipment register, proof and invoice.
+Review a quote in the browser. Then sign in to the Customer Portal and check delivery proof and billing for an existing shipment.
 
 [Open the recording](V02-quote-walkthrough.mp4)
 
@@ -224,27 +224,27 @@ The cards stack vertically so visitors can read each description and open the co
 
 ### 36 · Company and contact on a phone (W07)
 
-The operating status, customer route and local review option fit below the freight history.
+The phone layout keeps the route, shipment tracking and quote options together beneath the company story.
 
 <a href="W07-phone-contact.png"><img src="W07-phone-contact.png" width="338" alt="Company and contact on a phone"></a>
 
 ### 37 · Quote review on a phone (W08)
 
-The route, four pallets and 3,200 pounds appear in one local review.
+Check the lane, four pallets and 3,200 pounds in a single review before sharing the request.
 
 <a href="W08-phone-quote.png"><img src="W08-phone-quote.png" width="338" alt="Quote review on a phone"></a>
 
-### 38 · Customer sign-in on a phone (P09)
+### 38 · Customer Portal sign-in on a phone (P09)
 
-The Login menu opens the shipper form without exposing a password or a customer roster.
+The mobile Login menu leads to the customer sign-in form with empty username and password fields.
 
-<a href="P09-phone-login.png"><img src="P09-phone-login.png" width="338" alt="Customer sign-in on a phone"></a>
+<a href="P09-phone-login.png"><img src="P09-phone-login.png" width="338" alt="Customer Portal sign-in on a phone"></a>
 
-### 39 · Employee sign-in on a phone (P10)
+### 39 · Employee Portal sign-in on a phone (P10)
 
-The employee path uses the same header and a separate account check.
+Employees sign in from the same site navigation. The server checks their access before opening the operations dashboard.
 
-<a href="P10-phone-employee.png"><img src="P10-phone-employee.png" width="338" alt="Employee sign-in on a phone"></a>
+<a href="P10-phone-employee.png"><img src="P10-phone-employee.png" width="338" alt="Employee Portal sign-in on a phone"></a>
 
 ## Preserved company screens
 

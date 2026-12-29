@@ -64,7 +64,7 @@ if (auth) {
       error.textContent = (await response.json()).error;
       auth.elements.password.value = '';
     } catch {
-      error.textContent = 'Local application unavailable. Check the server and try again.';
+      error.textContent = 'Sign-in is unavailable. Please try again.';
     }
     submit.disabled = false;
   });

@@ -64,7 +64,7 @@ def workflow():
         s.box(x,410,250,82,lines)
         if i:
             s.arrow((x-40,451),(x-2,451))
-    s.text(24,525,"Local quote review stays in the browser. Dispatch creates a separate request. Customers see booked loads and later milestones.",anchor="start")
+    s.text(24,525,"Shippers review quote details in the browser. Dispatch enters a separate request. Customer tracking starts at booking.",anchor="start")
     s.save("D01-workflow.svg")
 
 
@@ -89,10 +89,10 @@ def exceptions():
 
 
 def architecture():
-    s = Svg(1120, 560, "Two portals on one loopback server")
+    s = Svg(1120, 560, "Portal access and event delivery")
     s.text(22,56,"The browser chooses an entry point. The server determines the role and owner from the signed-in account.",fill=LINE,anchor="start")
     for x,w,lines in [
-        (25,216,["Website","Local quote review","Login menu"]),
+        (25,216,["Website","Quote review","Login menu"]),
         (309,215,["POST /api/login","Salted scrypt digest","Portal check + throttling"]),
         (589,215,["Access guard","Session cookie + CSRF","Role or customer ID"]),
         (869,222,["Process memory","Short-lived sessions","Idle and absolute expiry"])]:
@@ -101,7 +101,7 @@ def architecture():
             s.arrow((x-63,131),(x-3,131))
     s.box(44,246,265,100,["Employee Portal","Role checks on mutations","Renewals, assignment, delivery","and billing"])
     s.box(440,246,257,100,["Customer Portal","Read-only shipment API","Check owner and load reference","Return only customer fields"])
-    s.box(828,246,255,100,["Local receiver","HMAC-SHA256 verification","Signed messages stay on host"])
+    s.box(828,246,255,100,["Signature verification","HMAC-SHA256 verification","Signed messages stay on host"])
     s.arrow((669,174),(669,205),(175,205),(175,244))
     s.arrow((617,205),(617,244))
     s.box(44,422,255,83,["Workflow service","Document and schedule rules","Authorized state changes"])

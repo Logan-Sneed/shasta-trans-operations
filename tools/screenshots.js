@@ -1,4 +1,4 @@
-// Regenerate the demo screenshots. Needs Node with Playwright; the demo itself does not.
+// Regenerate the operations exhibits with Playwright and Chrome.
 //   node tools/screenshots.js
 const {launch} = require('./portal');
 const path = require("node:path");
@@ -92,7 +92,12 @@ const url = `http://127.0.0.1:${port}`;
       await page.waitForSelector(`#message:has-text('${({assign:"Assignment confirmed",dispatch:"Dispatch confirmed",deliver:"Delivery confirmed",invoice:"INV-0010 issued"})[step]}')`);
       if (step === "assign") await shot("S09-cleared.png");
       if (step === "deliver") await shot("S12-delivered.png");
-      if (step === "invoice") await shot("S10-invoiced.png");
+      if (step === "invoice") {
+        await page.fill('input[type="search"]', 'LD-0010');
+        await page.locator('input[type="search"]').blur();
+        await page.waitForSelector('[data-load="LD-0010"]');
+        await shot("S10-invoiced.png");
+      }
     }
     await switchRole(page,'Operations Manager','LD-0010');
     console.log("Blocked pair > renew both > assign > dispatch > deliver > invoice: ok");

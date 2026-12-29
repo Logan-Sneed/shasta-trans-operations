@@ -4,34 +4,39 @@
 
 [Watch both workflows](#watch-the-two-workflows) · [Exhibits](gallery/README.md) · [Skills and evidence](docs/skill-coverage.md) · [Run locally](#run-the-local-portals)
 
-I ran dispatch, driver onboarding, equipment and compliance records for a small interstate fleet. A good rate meant little if the driver or truck became ineligible halfway through a trip. I turned that risk into a rule for the software. **Check the driver and truck when Dispatch assigns them and again at pickup.**
+At Shasta Trans, I managed dispatch, driver onboarding, equipment and compliance for a small interstate fleet. A truck could be eligible when we booked a load and overdue for inspection by pickup. **How should a dispatcher decide whether to release it?**
 
-I defined the responsibilities for Dispatch, Compliance, Fleet and Billing and directed the implementation of a local freight application. A dispatcher can see which record failed, who owns the correction and whether the load is still eligible. The application records each refusal and routes the work to the right team.
+I translated that decision into two software checks. The system verifies the driver and truck through the delivery date at assignment and checks them again at pickup. A failed check preserves the booking, identifies the owner of each correction and records the decision in the audit trail.
+
+## Methodology
+
+I founded Shasta Trans in 2020. The [preserved site navigation and quote form](gallery/README.md#preserved-company-screens) come from the original business. I later led the website reconstruction and the development of the employee and customer portals for this portfolio. Both portals and the webhook receiver run on one computer.
+
+To protect client privacy, the portfolio uses test freight records rather than actual customer information.
 
 ## Watch the two workflows
 
 | [Dispatch to invoice](gallery/V01-walkthrough.mp4) · 1:08 | [Quote review and tracking](gallery/V02-quote-walkthrough.mp4) · 0:25 |
 |---|---|
-| [![Play the assignment, delivery and billing walkthrough](gallery/S03-dispatch.png)](gallery/V01-walkthrough.mp4) | [![Play the website and Customer Portal walkthrough](gallery/W03-quote-review.png)](gallery/V02-quote-walkthrough.mp4) |
-| Follow a blocked assignment through renewal, dispatch, delivery proof and invoicing. | Review a quote locally, then sign in to find proof and billing for an existing shipment. |
+| [![Play the assignment, delivery and billing walkthrough](gallery/S03-dispatch.png)](gallery/V01-walkthrough.mp4) | [![Play the quote review, shipment tracking and invoice walkthrough](gallery/P04-proof-and-invoice.png)](gallery/V02-quote-walkthrough.mp4) |
+| Follow a blocked assignment through renewal, dispatch, delivery proof and invoicing. | Check a freight quote, then use the Customer Portal to track an existing shipment and open its invoice. |
 
-## Stack and skills in practice
+## Implementation and evidence
 
-| Customer Portal | Employee Portal |
+| Customer Portal · Shipment Tracking | Employee Portal · Dispatch Dashboard |
 |---|---|
-| A shipper signs in to check a lane, pickup and delivery windows, shipment history, proof and invoice. | Staff sign in to quote, book, inspect, dispatch and bill. The server checks the account before each change. |
+| Track pickup and delivery, then check proof and the invoice for the same shipment. | Quote, assign, release and invoice a load. The server checks the employee’s permissions at every step. |
 | [![The customer checks shipment progress](gallery/P03-shipment-register.png)](gallery/P03-shipment-register.png) | [![The employee reviews fleet and dispatch metrics](gallery/S01-dashboard.png)](gallery/S01-dashboard.png) |
 
-**One shipment, two views.** For LD-0008, Dispatch enters delivery proof and Billing issues an invoice. The customer refreshes the register and sees both changes. A second account receives 404 for that reference. [Tracking and proof](gallery/P04-proof-and-invoice.png) · [Account and API checks](docs/portals.md)
+**One shipment, two views.** Dispatch records proof for LD-0008. Billing issues the invoice. When the shipper refreshes the register, the timeline shows both updates. A request from another company returns 404. [Invoice Management](gallery/P08-billing-queue.png) · [Tracking and proof](gallery/P04-proof-and-invoice.png) · [Account and API checks](docs/portals.md)
 
 ![Full homepage with the freight lane, company mark and service choices](gallery/W01-home.png)
 
-- **Access control and workflow automation.** The Python service checks a salted password hash, creates a session and applies role or customer ownership rules. The two views share the same load, proof and invoice. [Customer query](docs/data-model.md) · [Delivery test](docs/verification.md)
-
-- **Workflow design and compliance.** I mapped the handoffs from Pricing to Billing and assigned each exception to a role. A document renewal changes the record. Dispatch must still retry assignment and recheck the pair at pickup. [Decision exercise](docs/case-study.md#repeat-the-check) · [Exception map](gallery/D04-exceptions.svg)
-- **Python and SQLite.** The service checks eligibility and writes the load, audit entry and outbound event in one transaction. The [ERD](gallery/D03-erd.svg) shows how 12 tables support [SQL reporting](docs/data-model.md).
-- **JavaScript, HTML and CSS.** Employees filter the dispatch board on a [phone](gallery/M02-dispatch.png). The [Python REST API](docs/api.md) returns JSON to both portals. The browser builds the tracking view without an external library.
-- **Integration and QA.** A loopback receiver checks HMAC-SHA256 signatures on local events. The sender rejects external destinations. The [test suite](docs/test-results.txt) checks failed signatures, retries, rejected assignments and invoicing. [Skills and evidence](docs/skill-coverage.md)
+- **Requirements analysis.** I mapped who can stop, correct and release a shipment. Each of the [23 requirements](docs/traceability.md) connects a decision to code and an acceptance test.
+- **Workflow automation.** The [assignment rules](docs/control-matrix.md) route an expired medical certificate to Compliance and a failed inspection to Fleet. Each owner corrects their own record. Dispatch retries the original pairing.
+- **Database design.** The [12-table SQLite model](docs/data-model.md) joins shipments, proof and invoices by load ID. Python commits the status change, audit entry and outbound event together.
+- **Systems integration.** Both portals use a [REST/JSON API](docs/api.md). A loopback receiver verifies signed webhook events with HMAC-SHA256. The [delivery log](gallery/S08-integration-events.png) shows attempts and signature results.
+- **Software quality assurance.** The [55 tests](docs/test-results.txt) check refusal codes, retries, role permissions and account isolation. [Browser checks](docs/browser-results.txt) follow the handoff between employees and customers on desktop and mobile.
 
 | Implementation scope | Where to verify it |
 |---|---|
@@ -77,7 +82,7 @@ The audit history shows what changed and in what order. The integration log show
 
 | [Audit history](gallery/S07-audit-trail.png) | [Webhook delivery and signature checks](gallery/S08-integration-events.png) |
 |---|---|
-| [![Audit events from refusal through invoicing](gallery/S07-audit-trail.png)](gallery/S07-audit-trail.png) | [![Verified local deliveries](gallery/S08-integration-events.png)](gallery/S08-integration-events.png) |
+| [![Audit events from refusal through invoicing](gallery/S07-audit-trail.png)](gallery/S07-audit-trail.png) | [![Verified webhook deliveries](gallery/S08-integration-events.png)](gallery/S08-integration-events.png) |
 
 [Case study and dispatch exercise](docs/case-study.md) · [Workflow, architecture and ERD](docs/technical.md) · [Skills matrix](docs/skill-coverage.md) · [Verification guide](docs/verification.md)
 
@@ -89,7 +94,7 @@ Open [the guided viewer](index.html) after extracting the ZIP. Select **Follow o
 
 ### Run the local portals
 
-Extract the ZIP. From the folder containing run.py, use Python 3.12 or later. The application needs only the standard library.
+Download the source ZIP from **Code**, or clone this repository. From the folder containing `run.py`, use Python 3.12 or later. The application needs only the standard library.
 
 ~~~sh
 python run.py --as-of 2030-06-08
@@ -122,10 +127,8 @@ A shipper chooses a service, enters the lane and checks the shipment details. Th
 |---|---|
 | ![Freight services](gallery/W02-services.png) | ![Company background and inquiries](gallery/W06-about-contact.png) |
 
-| Shipment details and local review | Phone layout |
+| Shipment details and quote review | Phone layout |
 |---|---|
 | ![Postal codes, contact, four pallets and the reviewed weight](gallery/W03-quote-review.png) | <img src="gallery/W04-phone-home.png" alt="Phone layout from the hero to the footer" width="180"> |
 
 [Full mobile contact page](gallery/W07-phone-contact.png) · [Mobile quote review](gallery/W08-phone-quote.png) · [Open the website](website/index.html) · [Original navigation](gallery/O01-original-site.png)
-
-**Evidence note.** I founded Shasta Trans in 2020 and managed dispatch, onboarding, equipment and compliance. The logo and three preserved website views come from the business. For this portfolio, I later directed the website reconstruction and the development of both local portals. The shipment, customer and billing examples are fictional.

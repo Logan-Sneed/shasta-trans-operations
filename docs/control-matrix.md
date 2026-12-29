@@ -1,4 +1,4 @@
-# Control matrix (demonstration)
+# Dispatch control matrix
 
 This matrix describes the local application. References give context for the selection of controls. The rules simplify document, schedule and equipment checks for a training scenario.
 
