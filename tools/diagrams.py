@@ -115,7 +115,7 @@ def architecture():
     s.text(370,453,"transaction")
     s.text(761,453,"outbox")
     s.text(580,386,"scoped query",anchor="start")
-    s.text(25,536,"One database. Two views of the same shipment. No external service is required.",fill=LINE,anchor="start")
+    s.text(25,536,"Customers and staff read the same shipment records from one database. No external service is required.",fill=LINE,anchor="start")
     s.save("D02-architecture.svg")
 
 

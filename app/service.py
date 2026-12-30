@@ -167,7 +167,7 @@ class Service:
         if pickup < self.as_of:
             raise Rejected("'pickup_on' cannot be in the past")
         if due < pickup:
-            raise Rejected("'due_on' cannot be before 'pickup_on'")
+            raise Rejected("Delivery date cannot be before pickup date")
         origin, destination = _text(data, "origin"), _text(data, "destination")
         if origin.casefold() == destination.casefold():
             raise Rejected("Origin and destination must differ")

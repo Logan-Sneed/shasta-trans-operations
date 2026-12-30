@@ -58,5 +58,5 @@
 <text x="370" y="453" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">transaction</text>
 <text x="761" y="453" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">outbox</text>
 <text x="580" y="386" font-size="13" font-weight="400" text-anchor="start" fill="#212121">scoped query</text>
-<text x="25" y="536" font-size="13" font-weight="400" text-anchor="start" fill="#8793a1">One database. Two views of the same shipment. No external service is required.</text>
+<text x="25" y="536" font-size="13" font-weight="400" text-anchor="start" fill="#8793a1">Customers and staff read the same shipment records from one database. No external service is required.</text>
 </svg>

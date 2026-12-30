@@ -1,0 +1,31 @@
+{
+ "V01": [
+  "The problem I started with was that freight requests came in with details missing, and someone had to chase them before the load could be priced.",
+  "I built the Shasta Trans website with customer and employee portals on WordPress, with a database, API and webhooks behind them. This is the portfolio version of that system.",
+  "For requirements, I decided the quote form has to capture the route, contact details, pallet count and weight as structured fields.",
+  "I added form validation, so an empty required field or a badly formatted email stops the request. Once it passes, the form shows a summary to review.",
+  "As a process design step, I had an employee check each request. The website form does not write to the database, so an employee enters the load in the portal.",
+  "I implemented date validation, so the screen will not accept a delivery date that is before the pickup. It also calculates the drive time and a suggested rate.",
+  "I built the customer portal on an API, so each booked load appears there with its status and dates, and later the proof of delivery and invoice.",
+  "I protected customer data with a filtered database query, so customers see no driver records or internal problems. Another customer cannot open this load, even with its number.",
+  "I implemented role-based access control on the server, so Billing cannot dispatch a load, and Fleet cannot renew a driver's documents.",
+  "What this changes is that customers can check the status of a load themselves instead of calling, and the staff work from one record."
+ ],
+ "V02": [
+  "The problem was that a load board told me what a load paid, but it did not tell me whether my driver and truck were able to cover it.",
+  "I applied workflow design here: status rules move a load from quote to invoice one step at a time, and block a driver or truck that is not cleared.",
+  "I built the intake screen to calculate drive time and a suggested rate from the mileage, so dispatch sees both before anything is saved.",
+  "As a margin control, I implemented a rate floor of two dollars a mile. A lower quote raises a warning at assignment but is still allowed, as a business decision.",
+  "When the load is booked, the customer has a date, but no driver or truck has been checked yet.",
+  "I implemented a rules engine for risk control. It checks driver and truck records in the database against the due date, and blocks the load if one has expired.",
+  "For exception management, I made every block create a record with a reason and an owner. Driver document problems go to Compliance, and truck problems go to Fleet.",
+  "With role-based permissions, only Compliance can renew driver documents, and I keep those in a separate database table from the truck documents.",
+  "When dispatch tries again, the rules run against the current records, and the expired truck inspection still blocks the load.",
+  "Fleet records the new inspection. I included this check because repairs and towing showed me how much the choice of truck can affect a delivery.",
+  "Now both checks pass, and the same driver and truck are assigned. I left no override for a hard stop.",
+  "I implemented a second run of the rules at dispatch, inside a database transaction, because a record can change after assignment.",
+  "I require a proof of delivery reference to mark a load delivered. For webhook integration, each status change queues a signed message that the receiver can verify.",
+  "I added a database constraint, so Billing can only invoice a delivered load once, and the customer is not billed twice.",
+  "I set up audit logging that cannot be edited or deleted, so the team can see why a load was held and who fixed it."
+ ]
+}

@@ -48,7 +48,9 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:2px soli
 .todo b { font-size:22px; } .todo small { display:block; color:var(--muted); font-weight:400; }
 .filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
 .filters button { border-radius:99px; padding:5px 13px; } .filters button.on { background:var(--brand); color:var(--brand-ink); border-color:var(--brand); }
-.filters input { margin-left:auto; flex:1; min-width:175px; max-width:300px; }
+.filters input { margin-left:auto; flex:1; min-width:230px; max-width:300px; }
+/* Just below the table breakpoint the chips tighten, so the wider search box stays on their row. */
+@media (min-width:821px) and (max-width:1259px) { .filters:has(input) { gap:6px; } .filters:has(input) button { padding-left:9px; padding-right:9px; } }
 .actions { display:flex; gap:6px; flex-wrap:wrap; align-items:center; } .actions select { width:168px; } .actions input { width:132px; } .actions input[type=date] { width:148px; }
 form.fields { display:grid; gap:18px; }
 fieldset { border:0; padding:0; margin:0; display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -114,7 +116,7 @@ code { font:12px ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--mut
  .work table th {letter-spacing:.03em}
  .work table tr:has(.actions) td:first-child {min-width:102px}
  .work table td:nth-child(3):has(.sub){min-width:112px}
- .work table tr:has([data-load]) td:last-child {min-width:200px}
+ 
 }
 
 
@@ -127,3 +129,59 @@ code { font:12px ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--mut
  .top{justify-content:space-between}
 }
 @media(max-width:360px){#wordmark{font-size:14px}}
+
+/* Action controls: one button size, right aligned, with inputs immediately to the left. */
+:root { --action-w:168px; --action-h:38px; --field-w:150px; }
+.row-actions button,.renew button,.respond button { width:var(--action-w); height:var(--action-h); padding:0 12px; white-space:nowrap; }
+.row-actions select,.row-actions input,.renew input,.respond input { height:var(--action-h); }
+.row-actions { display:grid; grid-template-columns:var(--field-w) var(--action-w); column-gap:8px; justify-content:end; align-items:center; }
+.action-fields,.action-buttons { display:grid; gap:6px; min-width:0; }
+.action-fields { grid-column:1; } .action-buttons { grid-column:2; justify-items:end; }
+.row-actions .action-fields select,.row-actions .action-fields input { width:100%; }
+.action-buttons .muted { text-align:right; }
+.renew { justify-content:flex-end; margin-top:6px; } .renew input[type=date] { width:var(--field-w); }
+.renew .owner { width:var(--action-w); text-align:right; }
+.respond { grid-template-columns:minmax(0,1fr) var(--action-w); align-content:center; align-items:center; }
+.respond input { width:100%; min-width:0; } .respond small,.respond p { grid-column:1/-1; margin:0; text-align:right; }
+.respond button { grid-column:2; }
+.exception { grid-template-columns:minmax(0,1fr) minmax(330px,390px); }
+.board td { vertical-align:middle; }
+.board tbody tr { height:104px; }
+.work .board th:last-child { text-align:right; }
+.board-wrap { container-type:inline-size; }
+/* Fixed columns: filtering or a status change never moves the action column. */
+table.board { table-layout:fixed; width:100%; }
+table.board td { overflow-wrap:break-word; }
+.board th,.board td { padding-left:8px; padding-right:8px; }
+table.board th:nth-child(1) { width:104px; } table.board th:nth-child(3) { width:126px; }
+table.board th:nth-child(4) { width:80px; } table.board th:nth-child(5) { width:104px; }
+table.board th:nth-child(6) { width:112px; } table.board th:nth-child(7) { width:280px; }
+/* Dispatch and invoice actions use a narrower pair than the renewal cards. */
+.board { --field-w:136px; --action-w:120px; }
+/* The dispatch and invoice table becomes one card per load before its columns would overflow. */
+@container (max-width:939px) {
+  table.board thead { display:none; }
+  table.board,table.board tbody { display:block; width:100%; }
+  table.board tbody tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); height:auto; border:1px solid var(--line); border-radius:10px; margin-bottom:10px; padding:6px 0; }
+  table.board td { display:block; width:auto; border:0; padding:6px 12px; min-width:0; text-align:left; white-space:normal; }
+  table.board td.num { text-align:left; }
+  table.board td::before { content:attr(data-label); display:block; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  table.board td:last-child { grid-column:1/-1; border-top:1px solid var(--line); margin-top:4px; padding-top:10px; }
+}
+@container (max-width:559px) {
+  table.board tbody tr { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@container (max-width:379px) {
+  table.board tbody tr { grid-template-columns:minmax(0,1fr); }
+  /* Phones keep the earlier label-beside-value rows; only the action area goes full width. */
+  table.board td:not(:last-child) { display:grid; grid-template-columns:104px minmax(0,1fr); gap:8px; padding:4px 12px; }
+  .row-actions { grid-template-columns:minmax(0,1fr); row-gap:8px; }
+  .action-fields,.action-buttons { grid-column:1; }
+  .row-actions .action-buttons button { width:100%; }
+}
+@media (max-width:820px) { .exception { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:420px) {
+  .respond { grid-template-columns:minmax(0,1fr); }
+  .respond button { grid-column:1; width:100%; }
+  .renew button,.renew input[type=date],.renew .owner { width:100%; }
+}

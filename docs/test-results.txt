@@ -13,7 +13,7 @@ test_login_separation_rate_limit_and_password_storage (tests.test_api.ApiTest.te
 test_logo_route_serves_only_the_brand_folder (tests.test_api.ApiTest.test_logo_route_serves_only_the_brand_folder) ... ok
 test_portal_headings_and_record_privacy (tests.test_api.ApiTest.test_portal_headings_and_record_privacy) ... ok
 test_receiver_rejects_a_bad_signature (tests.test_api.ApiTest.test_receiver_rejects_a_bad_signature) ... ok
-test_renewals_require_both_owners_and_recheck (tests.test_api.ApiTest.test_renewals_require_both_owners_and_recheck) ... ok
+test_renewals_by_two_roles_then_recheck (tests.test_api.ApiTest.test_renewals_by_two_roles_then_recheck) ... ok
 test_request_guards (tests.test_api.ApiTest.test_request_guards) ... ok
 test_seeded_events_are_delivered_and_signature_checked (tests.test_api.ApiTest.test_seeded_events_are_delivered_and_signature_checked) ... ok
 test_session_rotation_logout_and_expiry (tests.test_api.ApiTest.test_session_rotation_logout_and_expiry) ... ok
@@ -55,6 +55,6 @@ test_tampering_breaks_the_hash_chain (tests.test_workflow.WorkflowTest.test_tamp
 test_warnings_are_recorded_without_blocking_and_can_be_accepted (tests.test_workflow.WorkflowTest.test_warnings_are_recorded_without_blocking_and_can_be_accepted) ... ok
 
 ----------------------------------------------------------------------
-Ran 55 tests in 94.884s
+Ran 55 tests in 16.585s
 
 OK

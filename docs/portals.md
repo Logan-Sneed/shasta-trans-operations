@@ -48,7 +48,7 @@ unset TOKEN JAR
 | Compliance | Renew driver documents and run the daily check. |
 | Fleet | Renew truck documents. A driver update is refused. |
 | Billing | Issue the invoice for a delivered shipment. A dispatch request returns 403. |
-| Operations Manager | Coordinate the workflow, resolve exceptions and read audit events, notifications and integration evidence. Document renewals still require the named owner. |
+| Operations Manager | Coordinate the workflow, resolve exceptions and read audit events, notifications and integration evidence. Document renewals still require the named role. |
 | Customer | Read authorized shipments only. The customer projection excludes carrier rates, driver records, findings and audit data. |
 
 Staff share the operational dashboard, resources and control views. The dashboard includes internal revenue information. Exception ownership limits resolution to the responsible role or manager. A 401 requires a new login. A 403 means the account or token cannot perform the action. A 422 records a validation failure or an eligibility finding. The employee identity and role are derived from the session, never from a role header. The rate limiter also bounds the number of tracked names. Outbound HMAC messages and the local mock receiver use separate authentication.

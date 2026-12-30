@@ -1,10 +1,12 @@
-# When a booked load has to wait
+# Case study: how dispatch handles a load that cannot be assigned
 
-[Overview](../README.md) · [Workflow](../gallery/D01-workflow.svg) · [Recording](../gallery/V01-walkthrough.mp4)
+[Overview](../README.md) · [Workflow](../gallery/D01-workflow.svg) · [Website recording](../gallery/V01-website-walkthrough.mp4) · [Operations recording](../gallery/V02-operations-walkthrough.mp4)
+
+I knew the operating problem from running the fleet. I ran the project and built the original Shasta Trans website and its employee and customer portals on WordPress from October 2024 to March 2025. ChatGPT helped me implement them, including the database, API and webhooks. I wrote the requirements, risk register and acceptance criteria myself; I no longer have copies of those documents. Apart from three preserved screenshots, what you see here is a later demonstration that I directed in 2026, built with AI assistance. Neither the code nor the documents in it are the originals.
 
 ## The operating decision
 
-I managed a fleet of about three trucks and three drivers on dry-freight lanes between St. Louis and the West Coast. A rate from a load board told me what the customer would pay. It took a separate review of the driver, truck and schedule to decide whether we could cover the trip. Repairs and towing had already shown me how quickly a truck choice could affect a promised delivery.
+I founded Shasta Trans in 2020. This exercise uses test records. I managed a fleet of about three trucks and three drivers on dry-freight lanes between St. Louis and the West Coast. A rate from a load board told me what the customer would pay. It took a separate review of the driver, truck and schedule to decide whether we could cover the trip. Repairs and towing had already shown me how quickly a truck choice could affect a promised delivery.
 
 I set the scope around one decision a dispatcher has to defend. **Can this driver and truck cover this load through its due date?** A valid record today can lapse before the freight arrives. That distinction shaped the assignment and dispatch checks.
 
@@ -18,7 +20,7 @@ I set the scope around one decision a dispatcher has to defend. **Can this drive
 | Operations Manager | Exception owner, due date and resolution | Escalate overdue items once when the daily check runs. A closure note cannot override the underlying rule. |
 | Billing | Delivered load, rate and proof reference | Require proof at delivery. Allow one invoice per load. |
 
-### Why check twice?
+### Why the records are checked again at dispatch
 
 If a truck goes out of service between assignment and departure, an earlier pass is stale. I required a second check at dispatch so a stale assignment could not authorize release. The service reads current records, evaluates the pairing and commits its decision in a SQLite write transaction. A failed gate creates an exception with a reason and owner. The load stays booked.
 
@@ -30,7 +32,7 @@ A warning needs a different response. For example, a low rate prompts a margin r
 
 The exercise starts on June 8, 2030. Dispatch releases LD-0010 on June 12. Its 2,050 miles require four planning days, so delivery and invoicing fall on June 15. The recording follows LD-0016, an 850-mile trip on June 8 and 9.
 
-1. Start the [local application](../README.md#try-the-decision). Sign in as **dispatch** through Employee Portal. In **Dispatch**, search for **LD-0010**. Choose **Maya Ortiz** and **Tractor 103**. Press **Assign**. Look for R03 and R07.
+1. Start the [local application](../README.md#try-it-yourself). Sign in as **dispatch** through Employee Portal. In **Dispatch**, search for **LD-0010**. Choose **Maya Ortiz** and **Tractor 103**. Press **Assign**. Look for R03 and R07.
 2. Sign out. Sign in as **compliance**, open Compliance and renew the expired medical certificate. Return as **dispatch**. Search for LD-0010, choose the same driver and truck and retry assignment. Only R07 should remain.
 3. Sign in as **fleet**. Renew the annual inspection in Compliance. Return as **dispatch**, select the same pair and retry. Assignment must pass. Dispatch rechecks the records before release.
 4. Deliver with proof **POD-0010**. Sign in as **billing** to issue the invoice. Use **manager** to inspect the audit history.
@@ -39,9 +41,9 @@ The exercise starts on June 8, 2030. Dispatch releases LD-0010 on June 12. Its 2
 
 ## Delivery choices
 
-I treated the refusal as a separate decision from the booking. The application needed to hold the load, give each issue an owner and retain the reason for the refusal. A second requirement let each owner renew the relevant record and let Dispatch retry the original pair. Billing could proceed only after a delivery reference was entered.
+I treated the refusal as a separate decision from the booking. The application needed to hold the load, give each issue an owner and retain the reason for the refusal. A second requirement let Compliance and Fleet renew their records and let Dispatch retry the original pair. Billing could proceed only after a delivery reference was entered.
 
-I used one regression scenario to make the handoff testable. Dispatch gets two findings, Compliance clears one and Fleet clears the other. Both owners have to complete their part before the assignment can pass. The browser walkthrough then checks the result at dispatch and follows it through invoicing.
+I used one regression scenario to make the handoff testable. Dispatch gets two findings, Compliance clears one and Fleet clears the other. Compliance and Fleet each have to complete their own fix before the assignment can pass. The browser walkthrough then checks the result at dispatch and follows it through invoicing.
 
 The desktop board keeps the rate, due date and next action on the same row. On a phone the row becomes a labeled card, and search narrows the queue to one load. [Desktop view](../gallery/S03-dispatch.png) · [Phone view](../gallery/M02-dispatch.png)
 
@@ -53,19 +55,11 @@ The browser submits JSON to a local Python service. SQLite enforces relationship
 
 [Database model](data-model.md) · [API examples](api.md) · [Operating limits](technical.md#known-limitations) · [Verification](traceability.md)
 
-## Brand and quote intake
+## Demonstration website
 
-The original navigation shows where a visitor looked for freight services. The rebuilt form assembles the route and weight in the browser. The contact section directs a shipper to tracking and invoice details. Its service cards explain shipment types. The operating record supports interstate dry freight.
+The public pages shown here are part of the 2026 demonstration, not the original WordPress site and portals. The quote form assembles the route and weight in the browser and sends nothing. The [appendix](../gallery/README.md#appendix) holds the current and preserved screens.
 
-![Original site navigation](../gallery/O01-original-site.png)
-
-![Rebuilt homepage showing the lane, brand and quote link](../gallery/W01-home.png)
-
-
-[Original phone menu](../gallery/O02-mobile-menu.png) · [Original quote fields](../gallery/O03-quote-fields.png) · [Quote review](../gallery/W03-quote-review.png)
-
-
-## Two different handoffs
+## From quote request to shipment tracking
 
 The freight form checks the route, pallet count and weight in the browser. The shipper can review those details locally. An employee confirms the remaining fields and creates a dispatch request separately.
 

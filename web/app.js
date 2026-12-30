@@ -54,9 +54,9 @@ const badge = (text, tone = "") => h("span", { class: `badge ${tone}` }, text);
 const sub = (main, small) => [h("strong", {}, main), h("span", { class: "sub" }, small)];
 const card = (title, ...body) => h("section", { class: "card" }, title && h("h2", {}, title), ...body);
 // `numeric` lists column indexes that are right aligned. Cells carry labels for the mobile layout.
-const table = (heads, rows, numeric = [], rowAttrs = []) =>
+const table = (heads, rows, numeric = [], rowAttrs = [], kind = "") =>
   rows.length
-    ? h("div", { class: "scroll" }, h("table", { class: "stack" },
+    ? h("div", { class: `scroll ${kind && kind + "-wrap"}` }, h("table", { class: `stack ${kind}` },
         h("thead", {}, h("tr", {}, heads.map((t, i) => h("th", { class: numeric.includes(i) ? "num" : "" }, t)))),
         h("tbody", {}, rows.map((r, n) => h("tr", rowAttrs[n] || {},
           r.map((c, i) => h("td", { "data-label": heads[i], class: numeric.includes(i) ? "num" : "" }, h("div", {}, c))))))))
@@ -102,6 +102,8 @@ async function run(action, done) {
     say(typeof done === "function" ? done(result) : done);
   } catch (error) {
     say(error.message, error.findings, true);
+    // Keep what was typed: redrawing the intake form would replace it with the defaults.
+    if (current === "intake") return window.scrollTo(0, 0);
   }
   await render();
   window.scrollTo(0, 0);
@@ -156,12 +158,21 @@ function loadActions(load) {
         assigned && button("Dispatch", () => act("dispatch", {}))];
     }
     case "DISPATCHED": {
-      const pod = h("input", { placeholder: "Delivery proof ref", "aria-label": "Proof of delivery reference" });
+      const pod = h("input", { placeholder: "Proof ref", "aria-label": "Proof of delivery reference" });
       return [pod, button("Deliver", () => act("deliver", { pod_ref: pod.value }))];
     }
     case "DELIVERED": return [button("Invoice", () => act("invoice", {}))];
     default: return [h("span", { class: "muted" }, load.invoice || "")];
   }
+}
+
+// Inputs sit in one column and buttons in the next, so every row's button shares a right edge.
+function actionCell(load) {
+  const parts = loadActions(load).filter(Boolean);
+  const field = (n) => n.matches("input, select");
+  return h("div", { class: "actions row-actions", "data-load": load.ref },
+    h("div", { class: "action-fields" }, parts.filter(field)),
+    h("div", { class: "action-buttons" }, parts.filter((n) => !field(n))));
 }
 
 function kpi(name, label, value, note, alert = false) {
@@ -276,8 +287,8 @@ const views = {
           sub(l.ref, l.customer), sub(`${l.origin} → ${l.destination}`, `${number(l.miles)} mi · ${number(l.weight_lb)} lb`),
           sub(`Pickup ${day(l.pickup_on)}`, l.delivered_on ? `Delivered ${day(l.delivered_on)}` : `Due ${day(l.due_on)}`), l.rate_usd ? sub(money(l.rate_usd), `${money(l.rate_usd / l.miles, 2)}/mi`) : "", badge(words(l.status), STATUS_TONE[l.status]),
           l.driver ? sub(l.driver, l.vehicle) : h("span", { class: "muted" }, "Unassigned"),
-          h("div", { class: "actions", "data-load": l.ref }, loadActions(l)),
-        ]), [3]));
+          actionCell(l),
+        ]), [3], [], "board"));
     }
     chips.append(...Object.keys(groups).map((f) => h("button", { "data-f": f, onclick: () => { loadFilter = f; draw(); } },
       `${f} ${loads.filter((l) => groups[f].includes(l.status)).length}`)),
@@ -292,10 +303,10 @@ const views = {
     const renew = (r, who) => {
       const kind = who === "Driver" ? "driver" : "vehicle";
       const role = kind === "driver" ? "Compliance" : "Fleet";
-      if (role !== identity.role) return h("div", {class:"actions"}, expiry(r.days_left), "Owner: " + role);
+      if (role !== identity.role) return h("div", {class:"actions renew"}, expiry(r.days_left), h("span", {class:"owner"}, "Owner: " + role));
       const date = h("input", { type: "date", "aria-label": "New expiry",
         value: new Date(Date.parse(resources.as_of) + 365 * 86400000).toISOString().slice(0, 10) });
-      return h("div", { class: "actions" }, expiry(r.days_left), date,
+      return h("div", { class: "actions renew" }, expiry(r.days_left), date,
         h("button", { "data-renew": kind, onclick: () =>
           run(() => api(`/api/documents/${kind}/${r.id}/renew`, { expires_on: date.value }),
             `${r.owner}: renewal saved. Retry the pairing in Dispatch.`) }, `Renew · ${role}`));

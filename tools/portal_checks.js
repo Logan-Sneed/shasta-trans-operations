@@ -8,7 +8,7 @@ const save = process.argv.includes("--capture");
 
 (async()=>{
   const {server,url,ready,login}=launch(8843);
-  const browser=await chromium.launch({channel:"chrome"});
+  const browser=await chromium.launch({channel:process.env.CHANNEL||"chrome"});
   const errors=[];
   function checkPage(page){
     page.setDefaultTimeout(23000);
@@ -35,6 +35,19 @@ const save = process.argv.includes("--capture");
       await p.goto(url+"/"+who+"-login.html");
       await shot(p,who==="customer"?"P01-customer-login":"P02-employee-login");
     }
+    // P06 and P07 are opening-state exhibits: capture them before anything is delivered.
+    const phone=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
+    checkPage(phone);
+    await login(phone,"harbor","customer");
+    assert.equal(await phone.locator('.shipment:has(.DISPATCHED)').count(),1);
+    assert.equal(await phone.getByText("INV-0008").count(),0);
+    await shot(phone,"P06-phone-tracking");
+    const fleet=await browser.newPage({viewport:{width:1360,height:855},deviceScaleFactor:1.5});
+    checkPage(fleet);
+    await login(fleet,"fleet");
+    await fleet.click("[data-tab=compliance]");
+    await fleet.waitForSelector("[data-renew=vehicle]");
+    await shot(fleet,"P07-fleet-register");
     await login(client,"harbor","customer");
     assert.equal(await client.locator("h1").innerText(),"Shipment Tracking");
     await shot(client,"P03-shipment-register");
@@ -78,10 +91,8 @@ const save = process.argv.includes("--capture");
     console.log("Browser: independent accounts, role session, live proof and invoice, logout, foreign reference refused. Harbor shipments:",before);
     await staff.click("#logout");
     await staff.waitForURL(url+"/");
-    const phone=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
-    checkPage(phone);
-    await login(phone,"harbor","customer");
-    await shot(phone,"P06-phone-tracking");
+    await phone.reload();
+    await phone.waitForSelector(".shipment");
     const compact=await browser.newPage({viewport:{width:390,height:844}});
     checkPage(compact);
     await compact.goto(url+"/");
@@ -107,7 +118,6 @@ const save = process.argv.includes("--capture");
     assert.equal(await compact.locator("[data-renew=driver]").count(),0);
     await compact.setViewportSize({width:1360,height:855});
     await fit(compact,"Fleet controls");
-    await shot(compact,"P07-fleet-register");
     const desktop=await browser.newPage();
     checkPage(desktop);
     const pages=fs.readdirSync("website").filter(x=>x.endsWith(".html"));

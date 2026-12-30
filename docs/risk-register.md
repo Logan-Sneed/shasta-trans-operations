@@ -1,5 +1,7 @@
 # Risk register
 
+Written in 2026 for the demonstration in this repository. This is not the 2024 to 2025 project document.
+
 ## Operating experience
 | Operating risk | Observed effect | Lesson for the workflow |
 |---|---|---|

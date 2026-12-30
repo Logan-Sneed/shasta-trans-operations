@@ -66,7 +66,7 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(dates[6], detail["billed_on"])
         self.assertLessEqual(detail["pickup_on"], detail["delivered_on"])
 
-    def test_renewals_require_both_owners_and_recheck(self):
+    def test_renewals_by_two_roles_then_recheck(self):
         load = "/api/loads/10/"
         pair = {"driver_id": 3, "vehicle_id": 3}
         status, docs = self.call("GET", "/api/compliance")

@@ -7,7 +7,7 @@ PAGES = sorted(SITE.glob("*.html"))
 
 
 class SanitizedWebsiteTest(unittest.TestCase):
-    """The public-preview copy of the company website must stay static and local."""
+    """The demonstration website must stay static and local."""
 
     def test_only_static_file_types(self):
         kinds = {p.suffix for p in SITE.rglob("*") if p.is_file()}
@@ -60,8 +60,9 @@ class SanitizedWebsiteTest(unittest.TestCase):
             for target, anchor in re.findall('href="([^"#]*)#([^"]+)"',body):
                 destination = (SITE / target if target else p).read_text(encoding="utf8")
                 self.assertIn('id="'+anchor+'"',destination)
-            self.assertNotRegex(body,r'2022|dissolved|\bclosed\b|2020\s*[–-]\s*2022')
-            self.assertIn('In business since 2020', footer)
+            self.assertNotRegex(body.lower(), r'in business since|operated 20|dissolved|\bclosed\b')
+            self.assertIn('Founded 2020', footer)
+            self.assertIn('Demonstration website made in 2026. The quote form sends nothing.', footer)
             self.assertIn('Dedicated lanes, Midwest to the West Coast.', footer)
             self.assertNotRegex(body.lower(), r'freight operations (?:are )?paused|ceased operations')
         self.assertEqual(len(headers),1)

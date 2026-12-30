@@ -1,5 +1,7 @@
 # Dispatch control matrix
 
+Written in 2026 for the demonstration in this repository. This is not the 2024 to 2025 project document.
+
 This matrix describes the local application. References give context for the selection of controls. The rules simplify document, schedule and equipment checks for a training scenario.
 
 BLOCK stops the step and cannot be waived. WARN lets work continue and stays open until someone resolves

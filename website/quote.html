@@ -6,14 +6,14 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Request a Quote | Shasta Trans</title>
-<meta name="description" content="In business since 2020. Dedicated lanes, Midwest to the West Coast.">
+<meta name="description" content="Founded 2020. Dedicated lanes, Midwest to the West Coast.">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-<a class="logo" href="index.html"><img src="assets/logo.png" alt="Shasta Trans, in business since 2020" width="104" height="104"></a>
+<a class="logo" href="index.html"><img src="assets/logo.png" alt="Shasta Trans" width="104" height="104"></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" aria-label="Main"><ul>
 <li><a href="index.html">Home</a></li>
@@ -34,16 +34,16 @@
 <section class="title"><h1>Freight quote</h1><p>Enter the route, contact details and shipment size. Review the details in your browser before sharing them with a dispatcher.</p></section>
 <section class="quote"><form id="quote">
 <h2>Less-than-truckload shipment</h2>
-<fieldset><legend>Route</legend><label>Pickup postal code<input type="text" value="63101" autocomplete="off"></label><label>Pickup country<select><option>United States</option></select></label><label>Delivery postal code<input type="text" value="80202" autocomplete="off"></label><label>Delivery country<select><option>United States</option></select></label></fieldset>
-<fieldset><legend>Contact</legend><label>Full name<input type="text" value="Nora Bennett" autocomplete="off"></label><label>Company<input type="text" value="Cedar Bend Foods" autocomplete="off"></label><label>Email<input type="email" value="nora@example.com" autocomplete="off"></label><label>Phone<input type="tel" value="555-0100" autocomplete="off"></label></fieldset>
-<fieldset><legend>Shipment</legend><label>Number of pallets<input type="number" value="4" autocomplete="off"></label><label>Total weight<input type="number" value="3200" autocomplete="off"></label><label>Weight unit<select><option>Pounds</option><option>Kilograms</option></select></label></fieldset>
+<fieldset><legend>Route</legend><label>Pickup postal code<input type="text" required value="63101" autocomplete="off"></label><label>Pickup country<select><option>United States</option></select></label><label>Delivery postal code<input type="text" required value="80202" autocomplete="off"></label><label>Delivery country<select><option>United States</option></select></label></fieldset>
+<fieldset><legend>Contact</legend><label>Full name<input type="text" required value="Nora Bennett" autocomplete="off"></label><label>Company<input type="text" required value="Cedar Bend Foods" autocomplete="off"></label><label>Email<input type="email" required value="nora@example.com" autocomplete="off"></label><label>Phone<input type="tel" required value="555-0100" autocomplete="off"></label></fieldset>
+<fieldset><legend>Shipment</legend><label>Number of pallets<input type="number" required min="1" value="4" autocomplete="off"></label><label>Total weight<input type="number" required min="1" value="3200" autocomplete="off"></label><label>Weight unit<select><option>Pounds</option><option>Kilograms</option></select></label></fieldset>
 <button class="btn" type="button" id="send">Review request</button>
 <p id="result" role="status"></p>
 </form></section>
 </main>
 <footer>
 <div class="footer-layout">
-<div class="overview"><a class="logo" href="index.html"><img src="assets/logo.png" alt="Shasta Trans, in business since 2020" width="104" height="104"></a><p>In business since 2020</p><p>Dedicated lanes, Midwest to the West Coast.</p></div>
+<div class="overview"><a class="logo" href="index.html"><img src="assets/logo.png" alt="Shasta Trans" width="104" height="104"></a><p>Founded 2020</p><p>Dedicated lanes, Midwest to the West Coast.</p></div>
 <div><h3>Company</h3>
 <a href="index.html">Home</a>
 <a href="about.html">About</a>
@@ -58,7 +58,7 @@
 <a href="customer-login.html">Customer Portal</a>
 <a href="employee-login.html">Employee Portal</a></div>
 </div>
-<div class="legal"><span>© Shasta Trans. All rights reserved.</span></div>
+<div class="legal"><span>© Shasta Trans. All rights reserved.</span><span>Demonstration website made in 2026. The quote form sends nothing.</span></div>
 </footer>
 <script src="assets/site.js"></script>
 </body>

@@ -27,10 +27,11 @@ const url = `http://127.0.0.1:${port}`;
       await page.waitForTimeout(250);
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (extra > 0) overflow.push(`${name}: ${extra}px`);
-      const heights = { S03: 550, S04: 612, S11: 580, S09: 536, S10: 510, S12: 510 };
-      const height = heights[name.slice(0,3)];
-      if (height) await page.screenshot({ path: out(name), clip: {x:0,y:0,width:1360,height} });
-      else await page.screenshot({ path: out(name), fullPage });
+      // Dispatch exhibits end just below the load card, however tall its rows are.
+      if (/^S(03|04|09|10|11|12)/.test(name)) {
+        const height = await page.locator("#view .card").first().evaluate(n => Math.ceil(n.getBoundingClientRect().bottom + scrollY) + 16);
+        await page.screenshot({ path: out(name), fullPage: true, clip: {x:0,y:0,width:1360,height} });
+      } else await page.screenshot({ path: out(name), fullPage });
     };
     const tab = async (name, ready) => {
       if (await page.isVisible("#menu")) await page.click("#menu");
@@ -40,6 +41,13 @@ const url = `http://127.0.0.1:${port}`;
 
     await page.waitForFunction(() => document.querySelector(".kpi") && document.querySelector("#logo").naturalWidth > 0);
     await shot("S01-dashboard.png", true);
+    // M01 is the same moment as S01, on a phone, so their numbers agree.
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(250);
+    const todoEnd = await page.locator(".todo").locator("..").evaluate(n => Math.ceil(n.getBoundingClientRect().bottom));
+    await page.screenshot({ path: out("M01-dashboard.png"), fullPage: true, clip: { x:0, y:0, width:390, height: todoEnd + 4 } });
+    await page.setViewportSize({ width: 1360, height: 860 });
     await page.getByRole('button',{name:/Loads to assign/}).click();
     await page.waitForSelector('[data-f=Booked].on');
     await page.click('.brand');
@@ -51,6 +59,9 @@ const url = `http://127.0.0.1:${port}`;
     await tab("loads", "[data-load]");
     await page.click(".filters button[data-f=Pricing]");
     await shot("S03-dispatch.png");
+    // Dispatch makes the first attempt, so S04 and the audit trail name Dispatch.
+    await login(page,'dispatch');
+    await tab("loads", "[data-load]");
     await page.click(".filters button[data-f=All]");
     await page.fill("input[type=search]", "LD-0010");
     const row = "[data-load='LD-0010']";
@@ -59,6 +70,7 @@ const url = `http://127.0.0.1:${port}`;
     await page.click(`${row} [data-action=assign]`);
     await page.waitForSelector("#message.error");
     await shot("S04-blocked-assignment.png");
+    await login(page,'manager');
     await tab("exceptions", "text=Run daily compliance check");
     await page.waitForSelector('.exception:has-text("LD-0010")');
     await shot("S05-exceptions.png", true);
@@ -76,6 +88,7 @@ const url = `http://127.0.0.1:${port}`;
         await page.click(row + " [data-action=assign]");
         await page.waitForSelector("#message.error:has-text('R07')");
         if (await page.locator("#message").innerText().then(t => t.includes("R03"))) throw Error("Driver renewal failed");
+        await page.fill('input[type="search"]', "LD-0010");
         await shot("S11-recheck.png");
         await tab("compliance", "table");
       }
@@ -90,8 +103,10 @@ const url = `http://127.0.0.1:${port}`;
       await page.click(row + " [data-action=" + step + "]");
       await page.waitForSelector(`#message:not(.error):has-text('LD-0010:')`);
       await page.waitForSelector(`#message:has-text('${({assign:"Assignment confirmed",dispatch:"Dispatch confirmed",deliver:"Delivery confirmed",invoice:"INV-0010 issued"})[step]}')`);
-      if (step === "assign") await shot("S09-cleared.png");
-      if (step === "deliver") await shot("S12-delivered.png");
+      if (step === "assign" || step === "deliver") {
+        await page.fill('input[type="search"]', "LD-0010");
+        await shot(step === "assign" ? "S09-cleared.png" : "S12-delivered.png");
+      }
       if (step === "invoice") {
         await page.fill('input[type="search"]', 'LD-0010');
         await page.locator('input[type="search"]').blur();
@@ -101,7 +116,12 @@ const url = `http://127.0.0.1:${port}`;
     }
     await switchRole(page,'Operations Manager','LD-0010');
     console.log("Blocked pair > renew both > assign > dispatch > deliver > invoice: ok");
+    await tab("dashboard", ".kpi");
+    await shot("S13-dashboard-after.png", true);
     await tab("audit", "text=Hash chain intact");
+    // The two refusals of this run are Dispatch's. The seeded history also holds an earlier one.
+    const rows = (await page.locator("tr", {hasText:"load.assign.blocked"}).filter({hasText:"LD-0010"}).allInnerTexts()).slice(0,2);
+    if (rows.length < 2 || rows.some(t => !/\sdispatch\s/.test(t))) throw Error("Refusals not made by Dispatch: " + rows);
     await shot("S07-audit-trail.png");
     await tab("integrations", "text=Webhook deliveries");
     await shot("S08-integration-events.png");
@@ -114,7 +134,6 @@ const url = `http://127.0.0.1:${port}`;
       const height = await end.evaluate(n => Math.ceil(n.getBoundingClientRect().bottom)) + (name.startsWith("M03") ? 0 : 4);
       await page.screenshot({ path: out(name), clip: { x:0,y:0,width:390,height } });
     };
-    await phone("M01-dashboard.png", page.locator(".todo").locator(".."));
     await page.click("#menu");
     await page.click("#menu");
     await tab("loads", "[data-load]");

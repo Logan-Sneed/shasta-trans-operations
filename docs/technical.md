@@ -27,9 +27,9 @@ The model compresses travel into button clicks. The audit sequence records decis
 
 A request enters Pricing and leaves it after booking. Booked includes only bookings without an assignment. Assigned means Dispatch has selected an eligible pair. The dashboard counts assigned and dispatched loads under Loads in motion. The dashboard link for outstanding assignments opens only Booked and clears a previous search. A gate refusal preserves the current state. The query in [the SQL report](data-model.md) lists each state independently.
 
-## Two views of one shipment
+## What customers and staff see for a shipment
 
-A customer sees a schedule after booking. Dispatch records proof on delivery, then Billing creates the shipment’s single invoice. Customer refresh reads the same rows with an ownership predicate and a restricted column list. No webhook or second tracking database sits between these two views. The [session contract and permissions](portals.md) cover both portals.
+A customer sees a schedule after booking. Dispatch records proof on delivery, then Billing creates the shipment’s single invoice. Customer refresh reads the same rows with an ownership predicate and a restricted column list. No webhook or second tracking database sits between what the customer sees and what staff see. The [session contract and permissions](portals.md) cover both portals.
 
 ## Local safety
 Listens on 127.0.0.1 only, checks the Host header, requires JSON, limits body size, sends a
