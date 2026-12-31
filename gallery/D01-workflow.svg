@@ -3,66 +3,66 @@
 <rect width="1190" height="552" fill="#fff"/>
 <text x="20" y="30" font-size="18" font-weight="600" text-anchor="start" fill="#212121">From employee authorization to customer visibility</text>
 <rect x="20" y="80" width="146" height="62" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="93.0" y="107.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Quote</text>
-<text x="93.0" y="123.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">check and price</text>
+<text x="93" y="107" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Quote</text>
+<text x="93" y="123" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">check and price</text>
 <rect x="187" y="80" width="146" height="62" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="260.0" y="107.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Booking</text>
-<text x="260.0" y="123.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">confirm rate</text>
+<text x="260" y="107" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Booking</text>
+<text x="260" y="123" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">confirm rate</text>
 <path d="M166 111 L185 111" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="354" y="80" width="146" height="62" rx="8" fill="#fdf3f3" stroke="#a4262c" stroke-width="1.5"/>
-<text x="427.0" y="107.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Compliance gate</text>
-<text x="427.0" y="123.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">R01–13 · W01–02</text>
+<text x="427" y="107" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Compliance gate</text>
+<text x="427" y="123" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">R01–13 · W01–02</text>
 <path d="M333 111 L352 111" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="521" y="80" width="146" height="62" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="594.0" y="107.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Assignment</text>
-<text x="594.0" y="123.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">driver + truck</text>
+<text x="594" y="107" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Assignment</text>
+<text x="594" y="123" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">driver + truck</text>
 <path d="M500 111 L519 111" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="688" y="80" width="146" height="62" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="761.0" y="107.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Dispatch</text>
-<text x="761.0" y="123.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">recheck records</text>
+<text x="761" y="107" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Dispatch</text>
+<text x="761" y="123" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">recheck records</text>
 <path d="M667 111 L686 111" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="855" y="80" width="146" height="62" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="928.0" y="107.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Delivery</text>
-<text x="928.0" y="123.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">POD required</text>
+<text x="928" y="107" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Delivery</text>
+<text x="928" y="123" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">POD required</text>
 <path d="M834 111 L853 111" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="1022" y="80" width="146" height="62" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="1095.0" y="107.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Invoice</text>
-<text x="1095.0" y="123.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">net 30 days</text>
+<text x="1095" y="107" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Invoice</text>
+<text x="1095" y="123" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">net 30 days</text>
 <path d="M1001 111 L1020 111" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="300" y="210" width="250" height="70" rx="8" fill="#fff" stroke="#a4262c" stroke-width="1.5"/>
-<text x="425.0" y="233.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Hard stop</text>
-<text x="425.0" y="249.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">state unchanged,</text>
-<text x="425.0" y="265.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">refusal is audited</text>
+<text x="425" y="233" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Hard stop</text>
+<text x="425" y="249" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">state unchanged,</text>
+<text x="425" y="265" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">refusal is audited</text>
 <rect x="600" y="210" width="250" height="70" rx="8" fill="#fff9ec" stroke="#8a5a00" stroke-width="1.5"/>
-<text x="725.0" y="233.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Warning</text>
-<text x="725.0" y="249.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">work continues; owner</text>
-<text x="725.0" y="265.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">resolves or accepts</text>
+<text x="725" y="233" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Warning</text>
+<text x="725" y="249" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">work continues; owner</text>
+<text x="725" y="265" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">resolves or accepts</text>
 <path d="M390 144 L390 208" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <path d="M450 144 L450 176 L700 176 L700 208" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <path d="M730 144 L730 160 L490 160 L490 208" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)" stroke-dasharray="5 4"/>
 <rect x="400" y="320" width="350" height="50" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="575.0" y="341.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Exception with owner and due date</text>
-<text x="575.0" y="357.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">see diagram D04</text>
+<text x="575" y="341" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Exception with owner and due date</text>
+<text x="575" y="357" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">see diagram D04</text>
 <path d="M425 282 L425 318" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <path d="M725 282 L725 318" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="24" y="410" width="250" height="82" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="149.0" y="439.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Employee sign-in</text>
-<text x="149.0" y="455.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Dispatch prices and books</text>
-<text x="149.0" y="471.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Compliance and Fleet renew</text>
+<text x="149" y="439" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Employee sign-in</text>
+<text x="149" y="455" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Dispatch prices and books</text>
+<text x="149" y="471" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Compliance and Fleet renew</text>
 <rect x="316" y="410" width="250" height="82" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="441.0" y="439.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Assignment and dispatch</text>
-<text x="441.0" y="455.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Check the same driver and truck</text>
-<text x="441.0" y="471.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">at assignment and pickup</text>
+<text x="441" y="439" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Assignment and dispatch</text>
+<text x="441" y="455" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Check the same driver and truck</text>
+<text x="441" y="471" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">at assignment and pickup</text>
 <path d="M276 451 L314 451" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="608" y="410" width="250" height="82" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="733.0" y="439.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Delivery and billing</text>
-<text x="733.0" y="455.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Dispatch enters proof</text>
-<text x="733.0" y="471.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Billing creates one invoice</text>
+<text x="733" y="439" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Delivery and billing</text>
+<text x="733" y="455" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Dispatch enters proof</text>
+<text x="733" y="471" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Billing creates one invoice</text>
 <path d="M568 451 L606 451" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="900" y="410" width="250" height="82" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="1025.0" y="439.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Customer sign-in</text>
-<text x="1025.0" y="455.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Read current milestones</text>
-<text x="1025.0" y="471.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Only for the account owner</text>
+<text x="1025" y="439" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Customer sign-in</text>
+<text x="1025" y="455" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Read current milestones</text>
+<text x="1025" y="471" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Only for the account owner</text>
 <path d="M860 451 L898 451" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <text x="24" y="525" font-size="13" font-weight="400" text-anchor="start" fill="#212121">Shippers review quote details in the browser. Dispatch enters a separate request. Customer tracking starts at booking.</text>
 </svg>

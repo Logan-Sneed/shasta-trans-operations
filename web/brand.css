@@ -1,6 +1,0 @@
-/* Brand tokens taken from the original Shasta Trans website. Fonts are served locally (SIL OFL, see web/fonts). */
-@font-face { font-family:"Fjalla One"; font-weight:400; font-display:block; src:url(/fonts/fjalla-one-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family:"Inter"; font-weight:400 500; font-display:block; src:url(/fonts/inter-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family:"Inter"; font-weight:600; font-display:block; src:url(/fonts/inter-latin-600-normal.woff2) format("woff2"); }
-@font-face { font-family:"Inter"; font-weight:700 800; font-display:block; src:url(/fonts/inter-latin-700-normal.woff2) format("woff2"); }
-:root { --brand:#013a71; --brand-ink:#fff; --brand-accent:#f9a634; --brand-crimson:#901027; --focus:#026cd3; --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --font-head:"Fjalla One",var(--font); }

@@ -1,27 +1,39 @@
-# Skills and implementation evidence
+# Skills and evidence
 
-[Overview](../README.md) · [Dispatch through invoicing](../gallery/V01-walkthrough.mp4) · [Quote and tracking](../gallery/V02-quote-walkthrough.mp4)
+[Overview](../README.md)
 
-| Skill | Decision or check | Evidence |
+This project combines my fleet operations experience with front-end development, database design and technology implementation. Each skill is supported by project evidence.
+
+## Primary skills
+
+| Skill | Decision or work | Evidence |
 |---|---|---|
-| Operations technology implementation | Define the release decision and its owners, then follow one shipment through Dispatch, Billing and customer review. | [Dispatch Dashboard](../gallery/S01-dashboard.png) · [Invoice Management](../gallery/P08-billing-queue.png) · [Shipment Tracking](../gallery/P04-proof-and-invoice.png) |
-| Business analysis | Separate a commercial booking from the decision to release equipment. | [Operating decision](case-study.md#the-operating-decision) · [Dispatch queue](../gallery/S03-dispatch.png) |
-| Regulatory requirements analysis | Translate document coverage into explicit rules with a test and known simplifications. | [R03 and R07](control-matrix.md) · [Refusal](../gallery/S04-blocked-assignment.png) |
-| Risk identification and mitigation | Identify inspection lapses, double bookings and thin rates. Give each risk an owner and a response. | [Risk register](risk-register.md) · [Corrective actions](../gallery/S05-exceptions.png) |
-| Process mapping | Decide where booking ends, where the dispatch check repeats and when Billing can act. | [State diagram](../gallery/D01-workflow.svg) |
-| Requirements engineering | Give each requirement a stable ID, implementation location and test name. | [23 requirements](traceability.md) |
-| Acceptance criteria | Require two stops, a single remaining stop after one correction, then acceptance of the original pairing. | [Expected and observed results](verification.md) · [Recheck](../gallery/S11-recheck.png) |
-| Technical documentation | Explain role-bound sessions, the shipment JSON contract, document renewals and error codes. | [API examples](api.md) · [Technical notes](technical.md) |
-| Relational modeling and ERDs | Trace a shipment to its driver, truck, document dates, event history and one possible invoice. | [Entity relationships](../gallery/D03-erd.svg) · [Data model](data-model.md) |
-| SQL and SQLite | Join operational records, aggregate revenue, enforce invoice uniqueness and preserve renewals in a transaction. | [Reporting SQL](data-model.md) · [Transaction design](technical.md#how-a-renewal-reaches-dispatch) |
-| Python and workflow automation | Reuse the dispatch checks at assignment and release. Route exceptions and escalate overdue items during the daily check. | [Exception flow](../gallery/D04-exceptions.svg) · [REQ-07 to REQ-09](traceability.md) |
-| JavaScript and UI/UX | Estimate driving days while the user edits the quote. Keep the attempted pair available for correction. | [Quote screen](../gallery/S02-quote-intake.png) · [Recheck](../gallery/S11-recheck.png) |
-| HTML/CSS and responsive design | Keep route, due date and assignment controls together as the table becomes a phone card. | [Desktop](../gallery/S03-dispatch.png) · [Mobile](../gallery/M02-dispatch.png) |
-| Dashboards | Reconcile status totals and turn the assignment count into a filtered work queue. | [Dashboard](../gallery/S01-dashboard.png) · [Phone queue](../gallery/M01-dashboard.png) |
-| REST APIs and JSON | Send structured requests and return individual refusal codes that the interface can explain. | [HTTP 422 example](api.md) · [Architecture](../gallery/D02-architecture.svg) |
-| HMAC and integration testing | Sign the outbound body, check it at a loopback receiver and exercise invalid signatures and retries. | [Integration events](../gallery/S08-integration-events.png) · [REQ-11](traceability.md) |
-| QA | Run 55 tests across eligibility, lifecycle, session isolation and public routes. Validate sign-in and billing in separate browser contexts. | [Test record](test-results.txt) · [Verification steps](verification.md) |
-| Implementation leadership | Define scope, assign correction ownership, specify the gate and choose the evidence required to accept a retry. | [Case study](case-study.md) · [Renewal register](../gallery/S06-compliance-controls.png) · [Audit trail](../gallery/S07-audit-trail.png) |
-| Access control | Authenticate separately, bind employee permissions to a session and reject write requests with forged roles or CSRF tokens. | [Account contract](portals.md) · [REQ-18 to REQ-22](traceability.md) |
-| Customer tracking | Display pickup and delivery windows, proof and billing from the same records Dispatch updates. | [Shipment register](../gallery/P03-shipment-register.png) · [Invoice detail](../gallery/P04-proof-and-invoice.png) · [Customer walkthrough](../gallery/V02-quote-walkthrough.mp4) |
-| Browser acceptance | Open nine public pages at seven widths. Check both menus, driver and vehicle renewal ownership, invoice visibility and phone tracking. | [Desktop](../gallery/W01-home.png) · [Phone](../gallery/W04-phone-home.png) · [Browser record](browser-results.txt) · [Acceptance tests](verification.md) |
+| Front-End Development | I developed the front end using PHP, WordPress, Elementor and AI-assisted coding. | [Website work](../README.md#front-end-development-and-website-implementation) |
+| SQL Database Design | I defined the data requirements and relationships for a 13-table relational database. | [Entity relationships](../gallery/D03-erd.svg) · [Data model](data-model.md) |
+| Driver Dispatching and Route Planning | I defined booking, assignment and dispatch workflows. | [Workflow](../gallery/D01-workflow.svg) · [Phone dispatch queue](../gallery/M02-dispatch.png) |
+| Fleet Management | I established vehicle eligibility, inspection and equipment compliance requirements. | [Refusal](../gallery/S04-blocked-assignment.png) · [Risk register](risk-register.md) |
+| Business Rules and Exception Management | I defined 13 mandatory rules, three warnings and exception routing. | [Exceptions](../gallery/S05-exceptions.png) · [Exception flow](../gallery/D04-exceptions.svg) · [Control matrix](control-matrix.md) |
+| Role-Based Access Control (RBAC) | I defined access permissions for compliance, fleet, billing and customer roles. | [Account contract](portals.md) · [Customer view](../gallery/P04-proof-and-invoice.png) |
+| Operations Management | I managed fleet operations, driver dispatching, scheduling and regulatory compliance. | [Overview](../README.md#operations-management-and-regulatory-compliance) · [Workflow](../gallery/D01-workflow.svg) |
+| UX/UI Design | I designed navigation, page layouts, quote forms and customer user flows. | [Homepage](../gallery/W01-home.png) · [Menu](../gallery/W02-services-menu.png) · [Quote form](../gallery/W03-quote-form.png) · [Phone](../gallery/W04-quote-form-phone.png) |
+| Regulatory Compliance | I managed state and federal requirements and defined driver and vehicle compliance controls. | [Control matrix](control-matrix.md) · [Limits](technical.md#known-limitations) |
+
+## Supporting skills
+
+| Skill | Decision or work | Evidence |
+|---|---|---|
+| Requirements Analysis | I defined website and system requirements, with 23 system requirements mapped to evidence. | [Website work](../README.md#front-end-development-and-website-implementation) · [Traceability](traceability.md) |
+| Contractor Management | I hired a back-end developer and coordinated the technical handoff. | [Website work](../README.md#front-end-development-and-website-implementation) |
+| Risk Management | I assessed dispatch risks and defined corresponding operational controls. | [Risk register](risk-register.md) |
+| Data Modeling | I defined relationships between shipments, drivers, vehicles, compliance records and invoices. | [Entity relationships](../gallery/D03-erd.svg) · [Data model](data-model.md) |
+| Implementation Planning | I coordinated requirements, development and handoff. | [Handoff](handoff.md) · [Install](setup.md) |
+| Website Implementation (WordPress) | I implemented the company website using WordPress and Elementor. | [Install](setup.md) · [Technical notes](technical.md) |
+| User Flow Design | I designed customer, dispatcher and fleet workflows. | [Quote form](../gallery/W03-quote-form.png) · [Dispatch workflow](../gallery/D01-workflow.svg) · [Exception flow](../gallery/D04-exceptions.svg) |
+| HTML | I structured the website’s page layouts. | [Theme](../wordpress/themes/shasta-trans/header.php) |
+| CSS | I customized responsive website layouts and styling. | [Stylesheet](../wordpress/themes/shasta-trans/assets/site.css) · [Browser checks](browser-results.txt) |
+| JavaScript | JavaScript supports interactive portal screens and navigation. | [Portal script](../wordpress/plugins/shasta-freight/assets/app.js) |
+| Requirements Traceability and Test Mapping | 23 system requirements are mapped to code and automated tests. | [Traceability](traceability.md) |
+| API and Integration Acceptance Testing | Validated API request handling and integration controls. | [API](api.md) · [Test results](test-results.txt) |
+| Cross-Browser and Responsive Acceptance Testing | Verified website routes, account access and mobile layouts. | [Browser checks](browser-results.txt) · [Verification](verification.md) |
+| Authentication and Session Management | The system uses separate sign-ins, session rotation and expiry. | [Account contract](portals.md) · [Test results](test-results.txt) |
+| Signed Webhooks and HMAC Verification | HMAC signatures protect status messages from alteration. | [API](api.md) · [Test results](test-results.txt) |

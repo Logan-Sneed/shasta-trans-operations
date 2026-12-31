@@ -1,60 +1,60 @@
-test_anonymous_routes_and_legacy_override (tests.test_api.ApiTest.test_anonymous_routes_and_legacy_override) ... ok
-test_blocked_assignment_returns_findings (tests.test_api.ApiTest.test_blocked_assignment_returns_findings) ... ok
-test_compliance_register_matches_the_tables (tests.test_api.ApiTest.test_compliance_register_matches_the_tables) ... ok
-test_customer_filters_and_references_cannot_cross_accounts (tests.test_api.ApiTest.test_customer_filters_and_references_cannot_cross_accounts) ... ok
-test_customers_cannot_use_staff_endpoints_or_overrides (tests.test_api.ApiTest.test_customers_cannot_use_staff_endpoints_or_overrides) ... ok
-test_dashboard_revenue_and_miles_reconcile (tests.test_api.ApiTest.test_dashboard_revenue_and_miles_reconcile) ... ok
-test_delivery_proof_and_invoice_propagate_without_copying (tests.test_api.ApiTest.test_delivery_proof_and_invoice_propagate_without_copying) ... ok
-test_exceptions_carry_the_control_and_corrective_action (tests.test_api.ApiTest.test_exceptions_carry_the_control_and_corrective_action) ... ok
-test_failed_delivery_is_retried_then_marked_failed (tests.test_api.ApiTest.test_failed_delivery_is_retried_then_marked_failed) ... ok
-test_intake_to_report_over_http (tests.test_api.ApiTest.test_intake_to_report_over_http) ... ok
-test_live_targets_are_refused (tests.test_api.ApiTest.test_live_targets_are_refused) ... ok
-test_login_separation_rate_limit_and_password_storage (tests.test_api.ApiTest.test_login_separation_rate_limit_and_password_storage) ... ok
-test_logo_route_serves_only_the_brand_folder (tests.test_api.ApiTest.test_logo_route_serves_only_the_brand_folder) ... ok
-test_portal_headings_and_record_privacy (tests.test_api.ApiTest.test_portal_headings_and_record_privacy) ... ok
-test_receiver_rejects_a_bad_signature (tests.test_api.ApiTest.test_receiver_rejects_a_bad_signature) ... ok
-test_renewals_require_both_owners_and_recheck (tests.test_api.ApiTest.test_renewals_require_both_owners_and_recheck) ... ok
-test_request_guards (tests.test_api.ApiTest.test_request_guards) ... ok
-test_seeded_events_are_delivered_and_signature_checked (tests.test_api.ApiTest.test_seeded_events_are_delivered_and_signature_checked) ... ok
-test_session_rotation_logout_and_expiry (tests.test_api.ApiTest.test_session_rotation_logout_and_expiry) ... ok
-test_staff_roles_and_csrf (tests.test_api.ApiTest.test_staff_roles_and_csrf) ... ok
-test_webhooks_reach_the_mock_receiver_signed (tests.test_api.ApiTest.test_webhooks_reach_the_mock_receiver_signed) ... ok
-test_every_page_blocks_connections_and_search_indexing (tests.test_website.SanitizedWebsiteTest.test_every_page_blocks_connections_and_search_indexing) ... ok
-test_header_footer_and_fragment_coverage (tests.test_website.SanitizedWebsiteTest.test_header_footer_and_fragment_coverage) ... ok
-test_links_stay_inside_the_site (tests.test_website.SanitizedWebsiteTest.test_links_stay_inside_the_site) ... ok
-test_navigation_and_mobile_layout_contract (tests.test_website.SanitizedWebsiteTest.test_navigation_and_mobile_layout_contract) ... ok
-test_no_inline_script_handlers (tests.test_website.SanitizedWebsiteTest.test_no_inline_script_handlers) ... ok
-test_only_reserved_sample_contact_details (tests.test_website.SanitizedWebsiteTest.test_only_reserved_sample_contact_details) ... ok
-test_only_static_file_types (tests.test_website.SanitizedWebsiteTest.test_only_static_file_types) ... ok
-test_portal_entrypoints_use_same_origin (tests.test_website.SanitizedWebsiteTest.test_portal_entrypoints_use_same_origin) ... ok
-test_audit_trail_is_append_only (tests.test_workflow.WorkflowTest.test_audit_trail_is_append_only) ... ok
-test_blocked_attempt_is_recorded_but_changes_nothing (tests.test_workflow.WorkflowTest.test_blocked_attempt_is_recorded_but_changes_nothing) ... ok
-test_closing_a_block_does_not_waive_the_gate (tests.test_workflow.WorkflowTest.test_closing_a_block_does_not_waive_the_gate) ... ok
-test_delivery_needs_proof (tests.test_workflow.WorkflowTest.test_delivery_needs_proof) ... ok
-test_document_expiring_during_the_trip_blocks (tests.test_workflow.WorkflowTest.test_document_expiring_during_the_trip_blocks) ... ok
-test_double_booking_blocks (tests.test_workflow.WorkflowTest.test_double_booking_blocks) ... ok
-test_expired_inspection_blocks (tests.test_workflow.WorkflowTest.test_expired_inspection_blocks) ... ok
-test_expired_medical_certificate_blocks (tests.test_workflow.WorkflowTest.test_expired_medical_certificate_blocks) ... ok
-test_full_lifecycle (tests.test_workflow.WorkflowTest.test_full_lifecycle) ... ok
-test_impossible_schedule_and_overweight_block (tests.test_workflow.WorkflowTest.test_impossible_schedule_and_overweight_block) ... ok
-test_inactive_driver_and_out_of_service_truck_block (tests.test_workflow.WorkflowTest.test_inactive_driver_and_out_of_service_truck_block) ... ok
-test_intake_rejects_bad_requests (tests.test_workflow.WorkflowTest.test_intake_rejects_bad_requests) ... ok
-test_missing_document_blocks (tests.test_workflow.WorkflowTest.test_missing_document_blocks) ... ok
-test_missing_driving_record_review_blocks (tests.test_workflow.WorkflowTest.test_missing_driving_record_review_blocks) ... ok
-test_missing_insurance_blocks (tests.test_workflow.WorkflowTest.test_missing_insurance_blocks) ... ok
-test_missing_pre_employment_test_record_blocks (tests.test_workflow.WorkflowTest.test_missing_pre_employment_test_record_blocks) ... ok
-test_missing_registration_blocks (tests.test_workflow.WorkflowTest.test_missing_registration_blocks) ... ok
-test_on_duty_limit_blocks (tests.test_workflow.WorkflowTest.test_on_duty_limit_blocks) ... ok
-test_only_owner_or_manager_closes_an_exception (tests.test_workflow.WorkflowTest.test_only_owner_or_manager_closes_an_exception) ... ok
-test_overdue_exceptions_escalate_once (tests.test_workflow.WorkflowTest.test_overdue_exceptions_escalate_once) ... ok
-test_records_are_rechecked_at_dispatch (tests.test_workflow.WorkflowTest.test_records_are_rechecked_at_dispatch) ... ok
-test_reports_agree_with_the_tables (tests.test_workflow.WorkflowTest.test_reports_agree_with_the_tables) ... ok
-test_roles_are_enforced (tests.test_workflow.WorkflowTest.test_roles_are_enforced) ... ok
-test_steps_cannot_be_skipped_or_repeated (tests.test_workflow.WorkflowTest.test_steps_cannot_be_skipped_or_repeated) ... ok
-test_tampering_breaks_the_hash_chain (tests.test_workflow.WorkflowTest.test_tampering_breaks_the_hash_chain) ... ok
-test_warnings_are_recorded_without_blocking_and_can_be_accepted (tests.test_workflow.WorkflowTest.test_warnings_are_recorded_without_blocking_and_can_be_accepted) ... ok
+Shasta Trans test record
+PHP 8.3.6, WordPress 6.8.3, 10.11.14-MariaDB
 
-----------------------------------------------------------------------
-Ran 55 tests in 94.884s
+ok    intake rejects bad requests
+ok    full lifecycle
+ok    steps cannot be skipped or repeated
+ok    delivery needs proof
+ok    roles are enforced
+ok    expired medical certificate blocks
+ok    expired inspection blocks
+ok    document expiring during the trip blocks
+ok    missing license blocks
+ok    missing driving record review blocks
+ok    missing pre-employment test record blocks
+ok    missing registration blocks
+ok    missing insurance blocks
+ok    inactive driver and out of service truck block
+ok    on duty limit blocks
+ok    impossible schedule and overweight block
+ok    double booking blocks
+ok    records are rechecked at dispatch
+ok    blocked attempt is recorded but changes nothing
+ok    only the owner or a manager closes an exception
+ok    closing a block does not waive the gate
+ok    overdue exceptions escalate once
+ok    warnings are recorded without blocking and can be accepted
+ok    audit trail is append only
+ok    tampering breaks the hash chain
+ok    reports agree with the tables
+ok    api: intake to report
+ok    api: renewals by two roles then recheck
+ok    api: blocked assignment returns findings
+ok    api: webhooks reach the built-in receiver signed
+ok    api: seeded events are delivered and signature checked
+ok    api: receiver rejects a bad signature
+ok    failed delivery is retried then marked failed
+ok    webhook targets that are not https are refused
+ok    api: request guards
+ok    api: intake stops at the demonstration limit
+ok    portals: headings and no demonstration labels
+ok    api: compliance register matches the tables
+ok    api: exceptions carry the control and corrective action
+ok    api: dashboard revenue and miles reconcile
+ok    api: anonymous visitors are turned away
+ok    login: portals are separate, attempts are limited, passwords are hashed
+ok    login: demonstration accounts can be hidden from the sign-in page
+ok    customers cannot use staff endpoints or the site
+ok    customers only ever see their own shipments
+ok    delivery proof and invoice reach the customer from the same record
+ok    staff roles are limited
+ok    sessions rotate, end at sign-out and last an hour
+ok    website: every page asks search engines to stay away
+ok    website: links and pictures inside the site all load
+ok    website: one header and footer, with the demonstration notice
+ok    website: the quote form cannot send anything
+ok    website: only reserved sample contact details
+ok    website: sign-in pages post a password into the right portal
+ok    website: navigation and mobile layout rules
 
-OK
+55 passed, 0 failed
