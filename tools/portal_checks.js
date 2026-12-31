@@ -2,19 +2,18 @@
 const {chromium} = require("playwright");
 const assert = require("node:assert/strict");
 const path = require("node:path");
-const fs = require("node:fs");
-const {launch} = require("./portal");
+const {launch, pages} = require("./portal");
 const save = process.argv.includes("--capture");
 
 (async()=>{
-  const {server,url,ready,login}=launch(8843);
-  const browser=await chromium.launch({channel:"chrome"});
+  const {server,url,ready,login}=launch();
+  const browser=await chromium.launch({channel:process.env.CHANNEL||"chrome"});
   const errors=[];
   function checkPage(page){
     page.setDefaultTimeout(23000);
     page.on("pageerror",error=>errors.push(error.message));
     page.on("request",r=>{if(new URL(r.url()).origin!==url)errors.push("non-local request")});
-    page.on("response",res=>{if(res.status()>=400 && !res.url().endsWith("/api/login"))errors.push(res.status()+" "+res.url())});
+    page.on("response",res=>{if(res.status()>=400 && !res.url().endsWith("/shasta/v1/login"))errors.push(res.status()+" "+res.url())});
   }
   async function fit(page,label){
     await page.evaluate(()=>document.fonts.ready);
@@ -32,9 +31,22 @@ const save = process.argv.includes("--capture");
     checkPage(client);
     checkPage(staff);
     for(const [p,who] of [[client,"customer"],[staff,"employee"]]){
-      await p.goto(url+"/"+who+"-login.html");
+      await p.goto(url+"/"+who+"-login/");
       await shot(p,who==="customer"?"P01-customer-login":"P02-employee-login");
     }
+    // P06 and P07 are opening-state exhibits: capture them before anything is delivered.
+    const phone=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
+    checkPage(phone);
+    await login(phone,"harbor","customer");
+    assert.equal(await phone.locator('.shipment:has(.DISPATCHED)').count(),1);
+    assert.equal(await phone.getByText("INV-0008").count(),0);
+    await shot(phone,"P06-phone-tracking");
+    const fleet=await browser.newPage({viewport:{width:1360,height:855},deviceScaleFactor:1.5});
+    checkPage(fleet);
+    await login(fleet,"fleet");
+    await fleet.click("[data-tab=compliance]");
+    await fleet.waitForSelector("[data-renew=vehicle]");
+    await shot(fleet,"P07-fleet-register");
     await login(client,"harbor","customer");
     assert.equal(await client.locator("h1").innerText(),"Shipment Tracking");
     await shot(client,"P03-shipment-register");
@@ -61,9 +73,12 @@ const save = process.argv.includes("--capture");
     await staff.click("#logout");
     await staff.waitForURL(url+"/");
     await login(staff,"manager");
-    const sess = await (await staff.request.get(url+"/api/session")).json();
+    // Signed-in REST calls carry the nonce printed on the portal page.
+    const api = url+"/wp-json/shasta/v1";
+    const nonce = (page) => page.evaluate(()=>document.body.dataset.nonce);
+    const staffNonce = await nonce(staff);
     for(const [action,body] of [["deliver",{pod_ref:"POD-RECEIVED"}],["invoice",{}]]){
-      const response=await staff.request.post(url+"/api/loads/"+id+"/"+action,{data:body,headers:{"X-CSRF-Token":sess.csrf}});
+      const response=await staff.request.post(api+"/loads/"+id+"/"+action,{data:body,headers:{"X-WP-Nonce":staffNonce}});
       assert.equal(response.status(),200);
       await client.click("#refresh");
       await client.waitForFunction(text=>document.querySelector("#details").textContent.includes(text),
@@ -71,17 +86,15 @@ const save = process.argv.includes("--capture");
     }
     await client.click("#logout");
     await client.waitForURL(url+"/");
-    assert.equal((await client.request.get(url+"/api/shipments")).status(),401);
+    assert.equal((await client.request.get(api+"/shipments")).status(),401);
     await login(client,"cedar","customer");
     assert.equal(await client.locator('[data-ref="'+heading+'"]').count(),0);
-    assert.equal((await client.request.get(url+"/api/shipments/"+heading)).status(),404);
+    assert.equal((await client.request.get(api+"/shipments/"+heading,{headers:{"X-WP-Nonce":await nonce(client)}})).status(),404);
     console.log("Browser: independent accounts, role session, live proof and invoice, logout, foreign reference refused. Harbor shipments:",before);
     await staff.click("#logout");
     await staff.waitForURL(url+"/");
-    const phone=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
-    checkPage(phone);
-    await login(phone,"harbor","customer");
-    await shot(phone,"P06-phone-tracking");
+    await phone.reload();
+    await phone.waitForSelector(".shipment");
     const compact=await browser.newPage({viewport:{width:390,height:844}});
     checkPage(compact);
     await compact.goto(url+"/");
@@ -89,10 +102,10 @@ const save = process.argv.includes("--capture");
     await compact.click("nav .login");
     await compact.waitForSelector('nav .portal a');
     await fit(compact,"portal menu on phone");
-    await compact.click("nav .portal a[href='customer-login.html']");
+    await compact.click("nav .portal a[href$='/customer-login/']");
     await compact.waitForSelector("#login");
     await shot(compact,"P09-phone-login");
-    await compact.goto(url+"/employee-login.html");
+    await compact.goto(url+"/employee-login/");
     await shot(compact,"P10-phone-employee");
     await login(compact,"dispatch");
     for(const width of [1360,980,820,414,390,375,320]){
@@ -107,15 +120,14 @@ const save = process.argv.includes("--capture");
     assert.equal(await compact.locator("[data-renew=driver]").count(),0);
     await compact.setViewportSize({width:1360,height:855});
     await fit(compact,"Fleet controls");
-    await shot(compact,"P07-fleet-register");
     const desktop=await browser.newPage();
     checkPage(desktop);
-    const pages=fs.readdirSync("website").filter(x=>x.endsWith(".html"));
     let checked=0;
     for(const width of [1440,1024,981,980,768,390,320]){
       await desktop.setViewportSize({width,height:860});
-      for(const file of pages){
-        await desktop.goto(url+"/"+file);
+      for(const slug of pages){
+        const file = slug || "home";
+        await desktop.goto(url+"/"+(slug ? slug+"/" : ""));
         await fit(desktop,file+" "+width);
         if(width<=980)await desktop.click(".menu");
         await desktop.evaluate(()=>document.fonts.ready);
@@ -130,7 +142,7 @@ const save = process.argv.includes("--capture");
         await desktop.locator("nav .sub").click();
         await desktop.waitForSelector("nav .has ul a");
         await fit(desktop,file+" services "+width);
-        const targets=await desktop.evaluate(()=>[...document.querySelectorAll('a, img,script[src],link[href]')].map(a=>(a.href||a.src)));
+        const targets=await desktop.evaluate(()=>[...document.querySelectorAll('a, img, script[src], link[rel=stylesheet], link[rel=icon]')].map(a=>(a.href||a.src)));
         for(const href of new Set(targets)){
           assert.equal(new URL(href).origin,url);
           if(width===1440){

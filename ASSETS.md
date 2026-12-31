@@ -1,5 +1,10 @@
 # Rights and notices
 
-The Shasta Trans name, company mark and truck motif belong to their respective rights holders. Reuse of the brand, photographs, artwork and recordings requires permission.
+I created the Shasta Trans logo. The Shasta Trans name, the logo and the website images may not be reused without permission.
 
-The bundled fonts use the SIL Open Font License. The license files accompany [Inter](web/fonts/OFL-Inter.txt), [Fjalla One](web/fonts/OFL-FjallaOne.txt) and [website Inter](website/assets/inter-OFL-LICENSE.txt).
+## Third-Party Assets
+
+The bundled fonts use the SIL Open Font License. The license covers the fonts, not the custom website code.
+
+- Inter: [portal license](wordpress/plugins/shasta-freight/assets/fonts/OFL-Inter.txt) and [website license](wordpress/themes/shasta-trans/assets/inter-OFL-LICENSE.txt)
+- Fjalla One: [license](wordpress/plugins/shasta-freight/assets/fonts/OFL-FjallaOne.txt)

@@ -1,33 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 756" width="1100" height="756" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#212121" role="img" aria-label="Entity relationships (crow’s foot = many, single bar = at most one)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 784" width="1100" height="784" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#212121" role="img" aria-label="Entity relationships (crow’s foot = many, single bar = at most one)">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8793a1"/></marker></defs>
-<rect width="1100" height="756" fill="#fff"/>
+<rect width="1100" height="784" fill="#fff"/>
 <text x="20" y="30" font-size="18" font-weight="600" text-anchor="start" fill="#212121">Entity relationships (crow’s foot = many, single bar = at most one)</text>
 <rect x="30" y="60" width="210" height="85" rx="6" fill="#fff" stroke="#013a71"/><rect x="30" y="60" width="210" height="26" rx="6" fill="#e6eef7"/>
-<text x="135.0" y="78" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">drivers</text>
+<text x="135" y="78" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">drivers</text>
 <text x="40" y="104" font-size="12" font-weight="400" text-anchor="start" fill="#212121">id PK</text>
 <text x="40" y="121" font-size="12" font-weight="400" text-anchor="start" fill="#212121">name UNIQUE</text>
 <text x="40" y="138" font-size="12" font-weight="400" text-anchor="start" fill="#212121">active 0/1</text>
 <rect x="30" y="190" width="210" height="85" rx="6" fill="#fff" stroke="#013a71"/><rect x="30" y="190" width="210" height="26" rx="6" fill="#e6eef7"/>
-<text x="135.0" y="208" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">driver_documents</text>
+<text x="135" y="208" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">driver_documents</text>
 <text x="40" y="234" font-size="12" font-weight="400" text-anchor="start" fill="#212121">driver_id FK</text>
 <text x="40" y="251" font-size="12" font-weight="400" text-anchor="start" fill="#212121">doc_type CHECK (4 types)</text>
 <text x="40" y="268" font-size="12" font-weight="400" text-anchor="start" fill="#212121">UNIQUE (driver_id, doc_type)</text>
 <rect x="30" y="330" width="210" height="68" rx="6" fill="#fff" stroke="#013a71"/><rect x="30" y="330" width="210" height="26" rx="6" fill="#e6eef7"/>
-<text x="135.0" y="348" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">duty_days</text>
+<text x="135" y="348" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">duty_days</text>
 <text x="40" y="374" font-size="12" font-weight="400" text-anchor="start" fill="#212121">PK (driver_id, day)</text>
 <text x="40" y="391" font-size="12" font-weight="400" text-anchor="start" fill="#212121">on_duty_hours 0..24</text>
 <rect x="860" y="60" width="210" height="85" rx="6" fill="#fff" stroke="#013a71"/><rect x="860" y="60" width="210" height="26" rx="6" fill="#e6eef7"/>
-<text x="965.0" y="78" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">vehicles</text>
+<text x="965" y="78" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">vehicles</text>
 <text x="870" y="104" font-size="12" font-weight="400" text-anchor="start" fill="#212121">id PK</text>
 <text x="870" y="121" font-size="12" font-weight="400" text-anchor="start" fill="#212121">unit UNIQUE</text>
 <text x="870" y="138" font-size="12" font-weight="400" text-anchor="start" fill="#212121">in_service 0/1</text>
 <rect x="860" y="190" width="210" height="85" rx="6" fill="#fff" stroke="#013a71"/><rect x="860" y="190" width="210" height="26" rx="6" fill="#e6eef7"/>
-<text x="965.0" y="208" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">vehicle_documents</text>
+<text x="965" y="208" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">vehicle_documents</text>
 <text x="870" y="234" font-size="12" font-weight="400" text-anchor="start" fill="#212121">vehicle_id FK</text>
 <text x="870" y="251" font-size="12" font-weight="400" text-anchor="start" fill="#212121">doc_type CHECK (3 types)</text>
 <text x="870" y="268" font-size="12" font-weight="400" text-anchor="start" fill="#212121">UNIQUE (vehicle_id, doc_type)</text>
 <rect x="445" y="160" width="210" height="153" rx="6" fill="#fff" stroke="#013a71"/><rect x="445" y="160" width="210" height="26" rx="6" fill="#e6eef7"/>
-<text x="550.0" y="178" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">loads</text>
+<text x="550" y="178" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">loads</text>
 <text x="455" y="204" font-size="12" font-weight="400" text-anchor="start" fill="#212121">id PK, ref UNIQUE</text>
 <text x="455" y="221" font-size="12" font-weight="400" text-anchor="start" fill="#212121">customer_id FK</text>
 <text x="455" y="238" font-size="12" font-weight="400" text-anchor="start" fill="#212121">driver_id FK, vehicle_id FK</text>
@@ -36,79 +36,82 @@
 <text x="455" y="289" font-size="12" font-weight="400" text-anchor="start" fill="#212121">pickup_on, due_on, rate_usd</text>
 <text x="455" y="306" font-size="12" font-weight="400" text-anchor="start" fill="#212121">status CHECK (8 states), pod_ref</text>
 <rect x="445" y="50" width="210" height="68" rx="6" fill="#fff" stroke="#013a71"/><rect x="445" y="50" width="210" height="26" rx="6" fill="#e6eef7"/>
-<text x="550.0" y="68" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">customers</text>
+<text x="550" y="68" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">customers</text>
 <text x="455" y="94" font-size="12" font-weight="400" text-anchor="start" fill="#212121">id PK</text>
 <text x="455" y="111" font-size="12" font-weight="400" text-anchor="start" fill="#212121">name UNIQUE</text>
 <rect x="30" y="460" width="210" height="102" rx="6" fill="#fff" stroke="#013a71"/><rect x="30" y="460" width="210" height="26" rx="6" fill="#e6eef7"/>
-<text x="135.0" y="478" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">exceptions</text>
+<text x="135" y="478" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">exceptions</text>
 <text x="40" y="504" font-size="12" font-weight="400" text-anchor="start" fill="#212121">load_id FK</text>
 <text x="40" y="521" font-size="12" font-weight="400" text-anchor="start" fill="#212121">rule_code, severity, owner_role</text>
 <text x="40" y="538" font-size="12" font-weight="400" text-anchor="start" fill="#212121">due_on, escalation_level</text>
 <text x="40" y="555" font-size="12" font-weight="400" text-anchor="start" fill="#212121">status, resolution</text>
 <rect x="300" y="460" width="210" height="85" rx="6" fill="#fff" stroke="#013a71"/><rect x="300" y="460" width="210" height="26" rx="6" fill="#e6eef7"/>
-<text x="405.0" y="478" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">audit_events</text>
+<text x="405" y="478" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">audit_events</text>
 <text x="310" y="504" font-size="12" font-weight="400" text-anchor="start" fill="#212121">load_id FK</text>
 <text x="310" y="521" font-size="12" font-weight="400" text-anchor="start" fill="#212121">actor, role, action, detail</text>
 <text x="310" y="538" font-size="12" font-weight="400" text-anchor="start" fill="#212121">prev_hash, hash UNIQUE</text>
 <rect x="570" y="460" width="210" height="85" rx="6" fill="#fff" stroke="#013a71"/><rect x="570" y="460" width="210" height="26" rx="6" fill="#e6eef7"/>
-<text x="675.0" y="478" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">invoices</text>
+<text x="675" y="478" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">invoices</text>
 <text x="580" y="504" font-size="12" font-weight="400" text-anchor="start" fill="#212121">load_id FK (unique)</text>
 <text x="580" y="521" font-size="12" font-weight="400" text-anchor="start" fill="#212121">number, amount_usd</text>
 <text x="580" y="538" font-size="12" font-weight="400" text-anchor="start" fill="#212121">issued_on, due_on</text>
 <rect x="840" y="460" width="210" height="85" rx="6" fill="#fff" stroke="#013a71"/><rect x="840" y="460" width="210" height="26" rx="6" fill="#e6eef7"/>
-<text x="945.0" y="478" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">notifications</text>
+<text x="945" y="478" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">notifications</text>
 <text x="850" y="504" font-size="12" font-weight="400" text-anchor="start" fill="#212121">load_id FK</text>
 <text x="850" y="521" font-size="12" font-weight="400" text-anchor="start" fill="#212121">role, message</text>
 <text x="850" y="538" font-size="12" font-weight="400" text-anchor="start" fill="#212121">dedupe_key</text>
 <rect x="840" y="330" width="230" height="68" rx="6" fill="#fff" stroke="#013a71"/><rect x="840" y="330" width="230" height="26" rx="6" fill="#e6eef7"/>
-<text x="955.0" y="348" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">webhook_outbox</text>
+<text x="955" y="348" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">webhook_outbox</text>
 <text x="850" y="374" font-size="12" font-weight="400" text-anchor="start" fill="#212121">event, payload</text>
 <text x="850" y="391" font-size="12" font-weight="400" text-anchor="start" fill="#212121">status, attempts</text>
+<rect x="840" y="550" width="230" height="51" rx="6" fill="#fff" stroke="#013a71"/><rect x="840" y="550" width="230" height="26" rx="6" fill="#e6eef7"/>
+<text x="955" y="568" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">webhook_inbox</text>
+<text x="850" y="594" font-size="12" font-weight="400" text-anchor="start" fill="#212121">delivery, payload</text>
 <path d="M135 145 L135 190" stroke="#8793a1" fill="none"/>
-<path d="M135.0 176.0 L142.0 190.0" stroke="#8793a1" fill="none"/>
-<path d="M135.0 176.0 L128.0 190.0" stroke="#8793a1" fill="none"/>
+<path d="M135 176 L142 190" stroke="#8793a1" fill="none"/>
+<path d="M135 176 L128 190" stroke="#8793a1" fill="none"/>
 <path d="M240 90 L445 210" stroke="#8793a1" fill="none"/>
-<path d="M432.9177974291429 202.92749117803487 L448.53625441098256 203.95889871457146" stroke="#8793a1" fill="none"/>
-<path d="M432.9177974291429 202.92749117803487 L441.46374558901744 216.04110128542854" stroke="#8793a1" fill="none"/>
+<path d="M432.92 202.93 L448.54 203.96" stroke="#8793a1" fill="none"/>
+<path d="M432.92 202.93 L441.46 216.04" stroke="#8793a1" fill="none"/>
 <path d="M30 90 L14 90 L14 360" stroke="#8793a1" fill="none"/>
 <path d="M14 360 L30 360" stroke="#8793a1" fill="none"/>
-<path d="M16.0 360.0 L30.0 353.0" stroke="#8793a1" fill="none"/>
-<path d="M16.0 360.0 L30.0 367.0" stroke="#8793a1" fill="none"/>
+<path d="M16 360 L30 353" stroke="#8793a1" fill="none"/>
+<path d="M16 360 L30 367" stroke="#8793a1" fill="none"/>
 <path d="M965 145 L965 190" stroke="#8793a1" fill="none"/>
-<path d="M965.0 176.0 L972.0 190.0" stroke="#8793a1" fill="none"/>
-<path d="M965.0 176.0 L958.0 190.0" stroke="#8793a1" fill="none"/>
+<path d="M965 176 L972 190" stroke="#8793a1" fill="none"/>
+<path d="M965 176 L958 190" stroke="#8793a1" fill="none"/>
 <path d="M860 90 L655 210" stroke="#8793a1" fill="none"/>
-<path d="M667.0822025708571 202.92749117803487 L658.5362544109826 216.04110128542854" stroke="#8793a1" fill="none"/>
-<path d="M667.0822025708571 202.92749117803487 L651.4637455890174 203.95889871457146" stroke="#8793a1" fill="none"/>
+<path d="M667.08 202.93 L658.54 216.04" stroke="#8793a1" fill="none"/>
+<path d="M667.08 202.93 L651.46 203.96" stroke="#8793a1" fill="none"/>
 <path d="M550 118 L550 160" stroke="#8793a1" fill="none"/>
-<path d="M550.0 146.0 L557.0 160.0" stroke="#8793a1" fill="none"/>
-<path d="M550.0 146.0 L543.0 160.0" stroke="#8793a1" fill="none"/>
+<path d="M550 146 L557 160" stroke="#8793a1" fill="none"/>
+<path d="M550 146 L543 160" stroke="#8793a1" fill="none"/>
 <path d="M480 313 L135 460" stroke="#8793a1" fill="none"/>
-<path d="M147.87958785978262 454.5121756075709 L137.74391219621455 466.4397939298913" stroke="#8793a1" fill="none"/>
-<path d="M147.87958785978262 454.5121756075709 L132.25608780378545 453.5602060701087" stroke="#8793a1" fill="none"/>
+<path d="M147.88 454.51 L137.74 466.44" stroke="#8793a1" fill="none"/>
+<path d="M147.88 454.51 L132.26 453.56" stroke="#8793a1" fill="none"/>
 <path d="M505 313 L405 460" stroke="#8793a1" fill="none"/>
-<path d="M412.8744940184959 448.42449379281095 L410.7877531035945 463.937247009248" stroke="#8793a1" fill="none"/>
-<path d="M412.8744940184959 448.42449379281095 L399.2122468964055 456.062752990752" stroke="#8793a1" fill="none"/>
+<path d="M412.87 448.42 L410.79 463.94" stroke="#8793a1" fill="none"/>
+<path d="M412.87 448.42 L399.21 456.06" stroke="#8793a1" fill="none"/>
 <path d="M595 313 L675 460 M664 453 L680 445" stroke="#8793a1" fill="none"/>
 <path d="M640 313 L945 460" stroke="#8793a1" fill="none"/>
-<path d="M932.3883720125673 453.921608806057 L948.0391955969715 453.69418600628364" stroke="#8793a1" fill="none"/>
-<path d="M932.3883720125673 453.921608806057 L941.9608044030285 466.30581399371636" stroke="#8793a1" fill="none"/>
-<rect x="30" y="608" width="300" height="96" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="180.0" y="636.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Account and session</text>
-<text x="180.0" y="652.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">In memory, outside the 12 tables</text>
-<text x="180.0" y="668.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Staff role or customer ID</text>
-<text x="180.0" y="684.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">No password in SQLite</text>
-<rect x="401" y="608" width="300" height="96" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="551.0" y="636.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Customer query</text>
-<text x="551.0" y="652.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">loads.customer_id = session owner</text>
-<text x="551.0" y="668.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">AND loads.ref = requested ref</text>
-<text x="551.0" y="684.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">LEFT JOIN invoices ON load_id</text>
-<rect x="772" y="608" width="300" height="96" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="922.0" y="636.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Visible tracking data</text>
-<text x="922.0" y="652.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Route, dates and shipment status</text>
-<text x="922.0" y="668.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Proof reference at delivery</text>
-<text x="922.0" y="684.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Invoice after billing</text>
-<path d="M332 656 L399 656" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
-<path d="M703 656 L770 656" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
-<text x="550" y="732" font-size="13" font-weight="400" text-anchor="middle" fill="#8793a1">One invoice at most per load. The customer projection reads the original records without copying them.</text>
+<path d="M932.39 453.92 L948.04 453.69" stroke="#8793a1" fill="none"/>
+<path d="M932.39 453.92 L941.96 466.31" stroke="#8793a1" fill="none"/>
+<rect x="30" y="636" width="300" height="96" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
+<text x="180" y="664" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Account and session</text>
+<text x="180" y="680" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">WordPress users, outside the 13 tables</text>
+<text x="180" y="696" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Staff role or customer ID</text>
+<text x="180" y="712" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Passwords hashed by WordPress</text>
+<rect x="401" y="636" width="300" height="96" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
+<text x="551" y="664" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Customer query</text>
+<text x="551" y="680" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">loads.customer_id = signed-in customer</text>
+<text x="551" y="696" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">AND loads.ref = requested ref</text>
+<text x="551" y="712" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">LEFT JOIN invoices ON load_id</text>
+<rect x="772" y="636" width="300" height="96" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
+<text x="922" y="664" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Visible tracking data</text>
+<text x="922" y="680" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Route, dates and shipment status</text>
+<text x="922" y="696" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Proof reference at delivery</text>
+<text x="922" y="712" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Invoice after billing</text>
+<path d="M332 684 L399 684" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M703 684 L770 684" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="550" y="760" font-size="13" font-weight="400" text-anchor="middle" fill="#8793a1">One invoice at most per load. The customer view reads the original records without copying them.</text>
 </svg>

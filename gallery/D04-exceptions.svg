@@ -3,31 +3,31 @@
 <rect width="1000" height="420" fill="#fff"/>
 <text x="20" y="30" font-size="18" font-weight="600" text-anchor="start" fill="#212121">Exception ownership, escalation and corrective action</text>
 <rect x="30" y="80" width="200" height="70" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="130.0" y="103.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Opened</text>
-<text x="130.0" y="119.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">rule, load, message</text>
-<text x="130.0" y="135.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">owner role, due date</text>
+<text x="130" y="103" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Opened</text>
+<text x="130" y="119" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">rule, load, message</text>
+<text x="130" y="135" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">owner role, due date</text>
 <rect x="290" y="80" width="200" height="70" rx="8" fill="#f3f7fb" stroke="#013a71" stroke-width="1.5"/>
-<text x="390.0" y="103.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Owner acts</text>
-<text x="390.0" y="119.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Compliance, Fleet,</text>
-<text x="390.0" y="135.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Dispatch or Ops Manager</text>
+<text x="390" y="103" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Owner acts</text>
+<text x="390" y="119" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Compliance, Fleet,</text>
+<text x="390" y="135" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Dispatch or Ops Manager</text>
 <rect x="30" y="210" width="200" height="70" rx="8" fill="#fff9ec" stroke="#8a5a00" stroke-width="1.5"/>
-<text x="130.0" y="233.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Overdue</text>
-<text x="130.0" y="249.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">block: after 1 day</text>
-<text x="130.0" y="265.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">warning: after 7 days</text>
+<text x="130" y="233" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Overdue</text>
+<text x="130" y="249" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">block: after 1 day</text>
+<text x="130" y="265" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">warning: after 7 days</text>
 <rect x="290" y="210" width="200" height="70" rx="8" fill="#fff9ec" stroke="#8a5a00" stroke-width="1.5"/>
-<text x="390.0" y="233.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Escalated once</text>
-<text x="390.0" y="249.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Operations Manager</text>
-<text x="390.0" y="265.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">notified</text>
+<text x="390" y="233" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Escalated once</text>
+<text x="390" y="249" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">Operations Manager</text>
+<text x="390" y="265" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">notified</text>
 <rect x="590" y="70" width="370" height="80" rx="8" fill="#fdf3f3" stroke="#a4262c" stroke-width="1.5"/>
-<text x="775.0" y="98.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Hard stop · corrective action</text>
-<text x="775.0" y="114.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">renew records or change the pairing,</text>
-<text x="775.0" y="130.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">then retry the same load</text>
+<text x="775" y="98" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Hard stop · corrective action</text>
+<text x="775" y="114" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">renew records or change the pairing,</text>
+<text x="775" y="130" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">then retry the same load</text>
 <rect x="590" y="190" width="370" height="70" rx="8" fill="#fdf3f3" stroke="#a4262c" stroke-width="1.5"/>
-<text x="775.0" y="221.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Check current records again</text>
-<text x="775.0" y="237.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">pass: block exceptions close</text>
+<text x="775" y="221" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Check current records again</text>
+<text x="775" y="237" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">pass: block exceptions close</text>
 <rect x="590" y="310" width="370" height="70" rx="8" fill="#fff9ec" stroke="#8a5a00" stroke-width="1.5"/>
-<text x="775.0" y="341.0" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Warning: resolve or accept</text>
-<text x="775.0" y="357.0" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">a written note is required</text>
+<text x="775" y="341" font-size="13" font-weight="600" text-anchor="middle" fill="#212121">Warning: resolve or accept</text>
+<text x="775" y="357" font-size="13" font-weight="400" text-anchor="middle" fill="#212121">a written note is required</text>
 <path d="M232 115 L288 115" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <path d="M130 152 L130 208" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>
 <path d="M232 245 L288 245" fill="none" stroke="#8793a1" stroke-width="1.5" marker-end="url(#a)"/>

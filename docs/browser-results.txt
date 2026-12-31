@@ -1,25 +1,18 @@
-Browser acceptance | Dispatch, billing, customer tracking and website navigation
+Browser checks
+Commands: node tools/portal_checks.js; node tools/layout_checks.js
 
-Blocked pair > renew both > assign > dispatch > deliver > invoice: ok
-UI dispatch > deliver > invoice: ok
-horizontal overflow: none
-page errors: none
-Browser: independent accounts, role session, delivery and invoice updates, logout, foreign reference refused. Harbor shipments: 4
+Browser: independent accounts, role session, live proof and invoice, logout, foreign reference refused. Harbor shipments: 4
 PASS: employee portal at 7 widths, mobile login route and tabs
-PASS: 9 pages × 7 widths, both menus, 137 targets and fragments, 7 tracking widths
-website problems: none
-19 checkpoints recorded with no errors
-7 checkpoints recorded with no errors
-
-Walkthrough verification in Chrome
-V01 | 19 checkpoints | Dispatch through customer invoicing | 68.37 seconds | 1360 x 880
-V02 | 7 checkpoints | Quote review and shipment tracking | 25.14 seconds | 1360 x 880
-
-Portal acceptance
-Dispatch Dashboard, Invoice Management and Shipment Tracking identify the active task.
-Billing opens the invoice queue. Customer tracking displays only shipments owned by the signed-in company.
-The README links Dispatch to invoice and Quote review and tracking through two screenshot thumbnails.
-The sign-in frames show empty username and password fields.
-All 42 numbered exhibits opened in the offline gallery at 1360, 375 and 320 pixels.
-The repository viewer opened the complete collection at 1400 and 375 pixels.
-Both recordings reached the end in Chrome. Chrome decoded 627 and 229 video frames respectively.
+PASS: 9 pages × 7 widths, both menus, 141 targets and fragments, 7 tracking widths
+manager loads: 10 action buttons, 21 widths, 8 view(s) each, table layout at 1440 1366 1360 1351 1322 1310 1280 1265 1263
+dispatch loads: 9 action buttons, 21 widths, 8 view(s) each, table layout at 1440 1366 1360 1351 1322 1310 1280 1265 1263
+billing loads: 1 action buttons, 21 widths, 8 view(s) each, table layout at 1440 1366 1360 1351 1322 1310 1280 1265 1263
+compliance loads: 0 action buttons, 21 widths, 8 view(s) each, table layout at 1440 1366 1360 1351 1322 1310 1280 1265 1263
+fleet loads: 0 action buttons, 21 widths, 8 view(s) each, table layout at 1440 1366 1360 1351 1322 1310 1280 1265 1263
+compliance compliance: 1 action buttons, 21 widths, 1 view(s) each
+fleet compliance: 1 action buttons, 21 widths, 1 view(s) each
+manager compliance: 0 action buttons, 21 widths, 1 view(s) each
+manager exceptions: 12 action buttons, 21 widths, 1 view(s) each
+compliance exceptions: 6 action buttons, 21 widths, 1 view(s) each
+action states seen: Assign, Awaiting Billing, Book, Deliver, Invoice, Quote, Reassign+Dispatch, View only, invoice number
+layout checks: 945 screen, width and filter combinations, 0 failures

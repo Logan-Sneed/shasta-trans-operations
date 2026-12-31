@@ -1,134 +1,108 @@
-# Shasta Trans | Logistics Technology & Compliance Workflow Implementation
+# Shasta Trans | Front-End Development & SQL Database Design
 
-**Logan Sneed, PMP | Technology Implementation & Operations Lead**
+**Logan Sneed, PMP** · Technical Project Manager
 
-[Watch both workflows](#watch-the-two-workflows) · [Exhibits](gallery/README.md) · [Skills and evidence](docs/skill-coverage.md) · [Run locally](#run-the-local-portals)
+**Technology:** PHP, WordPress, Elementor, JavaScript, HTML, CSS, SQL and MariaDB
 
-At Shasta Trans, I managed dispatch, driver onboarding, equipment and compliance for a small interstate fleet. A truck could be eligible when we booked a load and overdue for inspection by pickup. **How should a dispatcher decide whether to release it?**
+I founded Shasta Trans during the COVID-19 pandemic to help address supply chain disruptions. I operated the company part-time while continuing my full-time work at Waypoint Consulting. During that time, I managed approximately three trucks and three drivers.
 
-I translated that decision into two software checks. The system verifies the driver and truck through the delivery date at assignment and checks them again at pickup. A failed check preserves the booking, identifies the owner of each correction and records the decision in the audit trail.
+I paused the company in January 2022 for personal reasons. In late 2024, I began preparing to relaunch Shasta Trans. From October 2024 to March 2025, I redesigned and implemented the company’s website.
 
-## Methodology
+![Shasta Trans homepage with a truck in the mountains, lane summary and quote button](gallery/W01-home.png)
 
-I founded Shasta Trans in 2020. The [preserved site navigation and quote form](gallery/README.md#preserved-company-screens) come from the original business. I later led the website reconstruction and the development of the employee and customer portals for this portfolio. Both portals and the webhook receiver run on one computer.
+*Shasta Trans homepage and freight quote experience in the later website build.*
 
-To protect client privacy, the portfolio uses test freight records rather than actual customer information.
-
-## Watch the two workflows
-
-| [Dispatch to invoice](gallery/V01-walkthrough.mp4) · 1:08 | [Quote review and tracking](gallery/V02-quote-walkthrough.mp4) · 0:25 |
+| When | My role and work |
 |---|---|
-| [![Play the assignment, delivery and billing walkthrough](gallery/S03-dispatch.png)](gallery/V01-walkthrough.mp4) | [![Play the quote review, shipment tracking and invoice walkthrough](gallery/P04-proof-and-invoice.png)](gallery/V02-quote-walkthrough.mp4) |
-| Follow a blocked assignment through renewal, dispatch, delivery proof and invoicing. | Check a freight quote, then use the Customer Portal to track an existing shipment and open its invoice. |
+| August 2020 to January 2022 | **Founder and Fleet Operator.** Managed freight dispatch, route scheduling, driver management, fleet operations and regulatory compliance. |
+| October 2024 to March 2025 | **Website Implementation Lead and Front-End Developer.** Redesigned the brand and website. |
 
-## Implementation and evidence
+[Skills and evidence](docs/skill-coverage.md) · [Exhibits](gallery/README.md) · [Install](docs/setup.md)
 
-| Customer Portal · Shipment Tracking | Employee Portal · Dispatch Dashboard |
+## Operations Management and Regulatory Compliance
+
+Shasta Trans built upon my existing experience in business operations and regulatory compliance at Waypoint Consulting. Managing a fleet strengthened my skills in operational planning, resource management, scheduling and regulatory compliance. It reinforced the importance of proactive risk management and staying ahead of competing priorities to maintain business continuity.
+
+### Regulatory Compliance
+
+From August 2020 to January 2022, I managed the state and federal regulatory requirements for the business. My responsibilities included compliance documentation, driver qualification, equipment compliance, driver dispatching and risk management. I established operational controls to verify driver and vehicle eligibility before assigning freight. The company passed its Federal Motor Carrier Safety Administration (FMCSA) New Entrant safety audit with no follow-up corrective actions.
+
+## Front-End Development and Website Implementation
+
+After leading the Monarch Development website implementation earlier in 2024, I wanted to develop my hands-on technical skills. For Shasta Trans, I took on the front-end development role. I used WordPress, Elementor and AI-assisted coding to translate my designs and business requirements into a functioning website.
+
+- **Requirements Analysis:** I defined the website requirements using my industry experience.
+- **Brand Design:** I created the original logo, applied the color palette and set the visual direction.
+- **Front-End Development:** I wrote front-end code, customized the WordPress theme and Elementor pages, and configured the plugins.
+- **Contractor Management:** I hired a back-end developer and coordinated the technical handoff.
+
+## UX/UI Design, User Flows and Branding
+
+I used my transportation industry experience to design user flows for shippers, dispatchers and fleet personnel. I translated their operational requirements into intuitive navigation, quote requests and workflows.
+
+The quote experience collects the route, contact and pallet details needed to price a shipment.
+
+![Services menu groups three freight services under one navigation item](gallery/W02-services-menu.png)
+
+![Quote form collects route, contact and shipment details before pricing](gallery/W03-quote-form.png)
+
+| Quote form at phone width | Brand mark |
 |---|---|
-| Track pickup and delivery, then check proof and the invoice for the same shipment. | Quote, assign, release and invoice a load. The server checks the employee’s permissions at every step. |
-| [![The customer checks shipment progress](gallery/P03-shipment-register.png)](gallery/P03-shipment-register.png) | [![The employee reviews fleet and dispatch metrics](gallery/S01-dashboard.png)](gallery/S01-dashboard.png) |
+| <img src="gallery/W04-quote-form-phone.png" alt="Quote fields stack in one column on a phone" width="300"> | <img src="gallery/B01-logo.png" alt="Shasta Trans logo with a truck and mountains" width="300"> |
 
-**One shipment, two views.** Dispatch records proof for LD-0008. Billing issues the invoice. When the shipper refreshes the register, the timeline shows both updates. A request from another company returns 404. [Invoice Management](gallery/P08-billing-queue.png) · [Tracking and proof](gallery/P04-proof-and-invoice.png) · [Account and API checks](docs/portals.md)
+## Dispatch Business Logic and Compliance
 
-![Full homepage with the freight lane, company mark and service choices](gallery/W01-home.png)
+I previously managed dispatch through email and spreadsheets. I wanted to centralize those processes to improve operational efficiency. In a later stage of the project, I defined the business requirements and data model for a SQL-backed dispatch system. The system connects route planning, driver assignments, fleet management, compliance and invoicing.
 
-- **Requirements analysis.** I mapped who can stop, correct and release a shipment. Each of the [23 requirements](docs/traceability.md) connects a decision to code and an acceptance test.
-- **Workflow automation.** The [assignment rules](docs/control-matrix.md) route an expired medical certificate to Compliance and a failed inspection to Fleet. Each owner corrects their own record. Dispatch retries the original pairing.
-- **Database design.** The [12-table SQLite model](docs/data-model.md) joins shipments, proof and invoices by load ID. Python commits the status change, audit entry and outbound event together.
-- **Systems integration.** Both portals use a [REST/JSON API](docs/api.md). A loopback receiver verifies signed webhook events with HMAC-SHA256. The [delivery log](gallery/S08-integration-events.png) shows attempts and signature results.
-- **Software quality assurance.** The [55 tests](docs/test-results.txt) check refusal codes, retries, role permissions and account isolation. [Browser checks](docs/browser-results.txt) follow the handoff between employees and customers on desktop and mobile.
+### Dispatch and Route Planning
 
-| Implementation scope | Where to verify it |
+I defined the business logic to separate customer bookings from driver and equipment assignments. A customer can receive a date while eligibility is still being checked.
+
+I designed business rules to enforce compliance at assignment and again at dispatch. A load cannot proceed if the driver or truck fails a required check. The second check catches records that changed after assignment.
+
+![Workflow from quote to invoice with the compliance gate](gallery/D01-workflow.svg)
+
+### Automated Compliance Rules and Exception Routing
+
+I defined 13 mandatory compliance rules with no override. A failed requirement cannot be waived under schedule pressure. The system also flags expiring documents, low freight rates and late deliveries without automatically stopping work.
+
+Driver compliance exceptions go to Compliance. Equipment exceptions go to Fleet. Each exception has an assigned owner. The load remains blocked until all mandatory checks pass. [Exception flow](gallery/D04-exceptions.svg)
+
+![The dispatch screen refuses a Portland load for an expired medical certificate and an overdue truck inspection](gallery/S04-blocked-assignment.png)
+
+| Acceptance criterion | Evidence |
 |---|---|
-| 13 blocking controls and three warning rules | [Control matrix](docs/control-matrix.md) · [Risk register](docs/risk-register.md) |
-| 23 traceable requirements and 55 passing tests | [Requirements and acceptance tests](docs/traceability.md) · [Results](docs/test-results.txt) |
-| 12 relational tables and SQL reports | [Entity relationships](gallery/D03-erd.svg) · [Model and queries](docs/data-model.md) |
-| Quote, booking, compliance checks, dispatch, delivery and invoice | [Workflow](gallery/D01-workflow.svg) · [Recorded run](gallery/V01-walkthrough.mp4) |
-| Role-specific corrections, escalation and audit history | [Exception ownership](gallery/D04-exceptions.svg) · [Event history](gallery/S07-audit-trail.png) |
-| REST API and signed local webhook events | [Architecture](docs/technical.md) · [API examples](docs/api.md) · [Delivery log](gallery/S08-integration-events.png) |
+| Both compliance failures block assignment without canceling the booking. | [Refusal](gallery/S04-blocked-assignment.png) |
+| Assignment remains blocked after only one correction. | [Retry](gallery/S11-recheck.png) |
+| The driver and vehicle become eligible after both corrections. | [Assignment](gallery/S09-cleared.png) |
+| An invoice follows proof of delivery. | [Invoice](gallery/S10-invoiced.png) |
+| The audit trail records blocked assignments and renewals. | [Audit trail](gallery/S07-audit-trail.png) |
 
-## One load, two owners
+The [control matrix](docs/control-matrix.md) names each rule's owner and test. The [risk register](docs/risk-register.md) rates the risks behind the rules.
 
-On June 8, the medical certificate is three days overdue and the truck inspection is ten days overdue. Dispatch tries to assign the pair to a trip due June 16.
+### Role-Based Access Control (RBAC)
 
-Portland-bound **LD-0010** is booked at $5,200. Dispatch selects Maya Ortiz and Tractor 103. The system keeps the booking, rejects the pairing and gives Compliance and Fleet separate work to do.
+I defined role-based access requirements to protect operational and customer data. Compliance personnel maintain driver records. Fleet personnel maintain equipment records. Customers can access only their own shipments. Server-side authorization enforces these permissions.
 
-![Two findings stop the assignment on LD-0010](gallery/S04-blocked-assignment.png)
+![A customer compares delivery proof with the invoice](gallery/P04-proof-and-invoice.png)
 
-| Decision | What the application checks | Evidence |
-|---|---|---|
-| Can the driver take the trip? | The medical certificate must cover the delivery date. Compliance records the replacement. | [Document register](gallery/S06-compliance-controls.png) |
-| Can the truck go now? | The inspection still fails after the driver record changes. Fleet records a separate renewal. | [One remaining refusal](gallery/S11-recheck.png) |
-| Can Dispatch release the same pair? | Assignment checks the corrected records. Dispatch checks them again before release. | [Assignment accepted](gallery/S09-cleared.png) |
-| Can Billing invoice? | Dispatch enters proof of delivery and Billing raises the invoice. | [Delivery](gallery/S12-delivered.png) · [Invoice](gallery/S10-invoiced.png) |
+## SQL Database Design and Data Modeling
 
-![Quote, booking, gate, assignment, dispatch, proof of delivery and invoicing](gallery/D01-workflow.svg)
+I defined the data requirements and relationships for dispatch, fleet management, compliance and billing. The relational SQL database connects 13 tables to trace each shipment from request to payment. A unique invoice constraint prevents duplicate billing. HMAC-signed status messages support data integrity. The [data model](docs/data-model.md) explains each relationship.
 
-### Why the first correction is insufficient
+![Entity relationships](gallery/D03-erd.svg)
 
-Compliance records the new medical expiry. The next attempt returns **R07 alone**. This tells Dispatch exactly what remains for Fleet to correct.
+The system screens use sample freight data to protect customer privacy.
 
-![Compliance and Fleet renewal controls](gallery/S06-compliance-controls.png)
+## Results
 
-| Fleet still needs to act | Both replacement dates now cover the trip |
-|---|---|
-| [![R07 keeps the truck on hold](gallery/S11-recheck.png)](gallery/S11-recheck.png) | [![The original pairing passes](gallery/S09-cleared.png)](gallery/S09-cleared.png) |
+- I completed the company website and brand implementation.
+- The dispatch system enforces driver and vehicle eligibility, routes compliance exceptions to the responsible team, and maintains an audit trail.
+- All 55 automated tests passed, covering dispatch, access control and website rules.
+- Planned live site: `shastatrans.net` (not yet online).
 
-Dispatch releases the same pair on June 12. Four simulated driving days put delivery on June 15. Billing receives the proof reference and issues **INV-0010** for the agreed $5,200.
+[Architecture](gallery/D02-architecture.svg) · [Data model](docs/data-model.md) · [API](docs/api.md) · [Requirements traceability](docs/traceability.md) · [Verification](docs/verification.md) · [Rights and notices](ASSETS.md)
 
-### What a reviewer can verify
+## From Shasta Trans to technology project management
 
-The audit history shows what changed and in what order. The integration log shows which events reached the local receiver and passed signature verification.
-
-| [Audit history](gallery/S07-audit-trail.png) | [Webhook delivery and signature checks](gallery/S08-integration-events.png) |
-|---|---|
-| [![Audit events from refusal through invoicing](gallery/S07-audit-trail.png)](gallery/S07-audit-trail.png) | [![Verified webhook deliveries](gallery/S08-integration-events.png)](gallery/S08-integration-events.png) |
-
-[Case study and dispatch exercise](docs/case-study.md) · [Workflow, architecture and ERD](docs/technical.md) · [Skills matrix](docs/skill-coverage.md) · [Verification guide](docs/verification.md)
-
-## Try the decision
-
-The [offline gallery](gallery/README.md) has 42 exhibits. **Portals** follows a shipper and an employee. **Follow one load** follows LD-0010 through the two refusals and invoicing.
-
-Open [the guided viewer](index.html) after extracting the ZIP. Select **Follow one load** to step through the two refusals, corrections and invoice. **Reset** returns to exhibit 01. The viewer uses recorded screens. Start the local server below to try the controls.
-
-### Run the local portals
-
-Download the source ZIP from **Code**, or clone this repository. From the folder containing `run.py`, use Python 3.12 or later. The application needs only the standard library.
-
-~~~sh
-python run.py --as-of 2030-06-08
-~~~
-
-Open the address printed in the terminal. On the website, open **Login**. The terminal prints new test passwords each time you start the server. Use the lowercase usernames below. Sign out between accounts or use separate browser profiles.
-
-| What to inspect | Where to sign in | Username |
-|---|---|---|
-| Load LD-0008 in transit and invoiced freight | Customer Portal | harbor |
-| Booked Portland load LD-0010 | Customer Portal | cedar |
-| Dashboard, exception ownership, audit and integrations | Employee Portal | manager |
-| Quote through delivery | Employee Portal | dispatch |
-| Driver medical certificate and truck inspection | Employee Portal | compliance for drivers, fleet for trucks |
-| Invoice after delivery | Employee Portal | billing |
-
-**Try the handoff.** Open LD-0008 as harbor. Sign in as dispatch in another browser profile. Open Dispatch and deliver LD-0008 with proof POD-820. Select **Refresh status** in the customer view. Sign out of the employee account, sign in as billing and invoice the delivered load. Refresh the customer page again to see INV-0008. To test account separation, sign in as cedar and look for the same reference.
-
-Restart without a database path to restore the initial queue for the [LD-0010 decision exercise](docs/case-study.md#repeat-the-check). Run `python -m unittest -v` for the complete suite. File previews show the screens. Both portals require the running loopback server.
-
-## Freight services and shipper contact
-
-**In business since 2020** · Dedicated lanes, Midwest to the West Coast.
-
-The **Login** menu separates shipment tracking from staff work. [Customer sign-in](gallery/P01-customer-login.png) · [Employee sign-in](gallery/P02-employee-login.png) · [Mobile menu](gallery/W09-login-menu.png)
-
-A shipper chooses a service, enters the lane and checks the shipment details. The form builds a summary in the browser. Dispatch starts a [separate quote](gallery/S02-quote-intake.png) because it also needs mileage, dates and available equipment.
-
-| W02 Freight services | W06 Company background and inquiries |
-|---|---|
-| ![Freight services](gallery/W02-services.png) | ![Company background and inquiries](gallery/W06-about-contact.png) |
-
-| Shipment details and quote review | Phone layout |
-|---|---|
-| ![Postal codes, contact, four pallets and the reviewed weight](gallery/W03-quote-review.png) | <img src="gallery/W04-phone-home.png" alt="Phone layout from the hero to the footer" width="180"> |
-
-[Full mobile contact page](gallery/W07-phone-contact.png) · [Mobile quote review](gallery/W08-phone-quote.png) · [Open the website](website/index.html) · [Original navigation](gallery/O01-original-site.png)
+By March 2025, I had completed the website and discovered how much I enjoyed technology implementation. Ultimately, I chose not to relaunch Shasta Trans. When my Checkmate Roofing & Construction contract ended in June 2025, I chose not to extend it. I focused my career on technology project management and resumed my education to formalize my technical background. I completed my B.S. in Information Technology at Purdue Global in November 2026.
