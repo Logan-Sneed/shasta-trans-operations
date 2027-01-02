@@ -29,7 +29,7 @@ A renewal returns the document ID and new date. The wrong role gets 403. A date 
 <a name="examples"></a>
 ## REST API Requests and Responses
 
-### Quote intake
+### Quote Intake
 
 Account: Operations Manager.
 

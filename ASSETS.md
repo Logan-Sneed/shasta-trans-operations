@@ -1,4 +1,4 @@
-# Rights and notices
+# Rights and Notices
 
 I created the Shasta Trans logo. The Shasta Trans name, the logo and the website images may not be reused without permission.
 

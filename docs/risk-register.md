@@ -11,7 +11,7 @@ I assessed operational, regulatory and financial risks to identify controls that
 | A required record lapses | A driver or truck is not eligible | Check records at assignment and at dispatch. |
 
 <a name="rated-risks-illustrative-ratings-1-low-to-5-high"></a>
-## Risk Analysis and Mitigation (illustrative 1–5 ratings)
+## Risk Analysis and Mitigation (Illustrative 1–5 Ratings)
 Ratings guide which checks to implement first.
 
 | ID | Risk | Likelihood | Impact | Control | Owner | Residual Risk |
@@ -26,7 +26,7 @@ Ratings guide which checks to implement first.
 | K8 | Invoice not raised or not collected | 3 | 3 | Delivery notice, receivables report | Billing | No reminders or payment posting |
 
 
-## Portal risks and controls
+## Portal Risks and Controls
 
 | Risk | Implemented control | Residual decision |
 |---|---|---|

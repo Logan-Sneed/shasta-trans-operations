@@ -103,6 +103,6 @@ The system screens use sample freight data to protect customer privacy.
 
 [Architecture](gallery/D02-architecture.svg) · [Data model](docs/data-model.md) · [API](docs/api.md) · [Requirements traceability](docs/traceability.md) · [Verification](docs/verification.md) · [Rights and notices](ASSETS.md)
 
-## From Shasta Trans to technology project management
+## From Shasta Trans to Technology Project Management
 
 By March 2025, I had completed the website and discovered how much I enjoyed technology implementation. Ultimately, I chose not to relaunch Shasta Trans. When my Checkmate Roofing & Construction contract ended in June 2025, I chose not to extend it. I focused my career on technology project management and resumed my education to formalize my technical background. I completed my B.S. in Information Technology at Purdue Global in November 2026.

@@ -12,7 +12,7 @@ Run the suite against a throwaway local WordPress with the theme and plugin acti
 php wordpress/tests/run.php /path/to/test-wordpress --reset-data
 ```
 
-## Acceptance checks
+## Acceptance Checks
 
 | Check | Input | Expected and observed |
 |---|---|---|
@@ -21,7 +21,7 @@ php wordpress/tests/run.php /path/to/test-wordpress --reset-data
 | Fleet also corrected | Repeat with the same IDs | Assigned, then dispatched |
 | Delivery and billing | Enter proof, deliver and invoice | INV-0010 appears and the event history passes its integrity check |
 
-## Browser checks
+## Browser Checks
 
 The scripts use Node and Playwright. Set `SHASTA_WP` to the test WordPress folder. `CHANNEL=chromium` selects Playwright's Chromium.
 

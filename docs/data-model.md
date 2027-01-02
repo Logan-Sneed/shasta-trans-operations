@@ -1,4 +1,4 @@
-# Data model and reporting SQL
+# Data Model and Reporting SQL
 
 ![Entity relationships](../gallery/D03-erd.svg)
 
@@ -24,13 +24,13 @@ The schema has 13 tables on MySQL or MariaDB, under the WordPress table prefix (
 
 The query results below use synthetic records.
 
-## Who can read an invoice?
+## Who Can Read an Invoice?
 
 Each customer account is a WordPress user tied to one customer record. Each load has zero or one invoice. The register uses a left join, so a shipment is visible before billing. A detail request combines the signed-in customer’s ID with the requested reference. Removing that ownership condition would expose another account.
 
 See [the query](../wordpress/plugins/shasta-freight/includes/class-shasta-freight-rest-api.php) and [the propagation test](../wordpress/tests/test-api.php).
 
-## Revenue and rate per mile by customer
+## Revenue and Rate per Mile by Customer
 
 Provides revenue and rate-per-mile insights by customer to support pricing and sales decisions.
 
@@ -48,7 +48,7 @@ GROUP BY c.id, c.name ORDER BY revenue_usd DESC
 | Harbor Lane Furnishings | 2 | 7150 | 2920 | 2.45 |
 | Linden Paper Co. | 2 | 5550 | 2550 | 2.18 |
 
-## Loads, miles and late deliveries by driver
+## Loads, Miles and Late Deliveries by Driver
 
 Summarizes assigned workloads, shipment mileage and late deliveries to support driver performance and resource planning.
 
@@ -68,7 +68,7 @@ GROUP BY d.id, d.name ORDER BY miles DESC, d.name
 | Jordan Cole | 0 | 0 | 0 |
 | Maya Ortiz | 0 | 0 | 0 |
 
-## Documents expired or due within 60 days
+## Documents Expired or Due Within 60 Days
 
 Identifies expired and upcoming documentation requirements so compliance and fleet teams can prioritize renewals.
 
@@ -92,7 +92,7 @@ ORDER BY expires_on, owner
 | Tessa Lin | MEDICAL_CERT | 2030-06-20 | 12 |
 | Tractor 102 | ANNUAL_INSPECTION | 2030-06-29 | 21 |
 
-## Open exceptions by rule and owner
+## Open Exceptions by Rule and Owner
 
 Highlights unresolved and escalated exceptions by owner, supporting risk management and prioritization.
 

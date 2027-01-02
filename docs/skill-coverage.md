@@ -1,10 +1,10 @@
-# Skills and evidence
+# Skills and Evidence
 
 [Overview](../README.md)
 
 This project combines my fleet operations experience with front-end development, database design and technology implementation. Each skill is supported by project evidence.
 
-## Primary skills
+## Primary Skills
 
 | Skill | Decision or work | Evidence |
 |---|---|---|
@@ -18,7 +18,7 @@ This project combines my fleet operations experience with front-end development,
 | UX/UI Design | I designed navigation, page layouts, quote forms and customer user flows. | [Homepage](../gallery/W01-home.png) · [Menu](../gallery/W02-services-menu.png) · [Quote form](../gallery/W03-quote-form.png) · [Phone](../gallery/W04-quote-form-phone.png) |
 | Regulatory Compliance | I managed state and federal requirements and defined driver and vehicle compliance controls. | [Control matrix](control-matrix.md) · [Limits](technical.md#known-limitations) |
 
-## Supporting skills
+## Supporting Skills
 
 | Skill | Decision or work | Evidence |
 |---|---|---|

@@ -4,7 +4,7 @@
 
 The solution consists of a WordPress theme for public pages and a plugin for the employee and customer portals. Both install through the WordPress administration dashboard without command-line access. The included sample accounts are shared, so install on a separate test site.
 
-## Deployment prerequisites
+## Deployment Prerequisites
 
 - WordPress 6.4 or later
 - PHP 8.1 or later
